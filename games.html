@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モリケンのゲーム</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{min-height:100vh;background:radial-gradient(circle at 50% 30%,#3a2438 0%,#17101d 75%);
+    font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#fff;
+    display:flex;flex-direction:column;align-items:center;padding:40px 20px}
+  h1{font-size:30px;margin-bottom:8px}
+  p.sub{opacity:.85;margin-bottom:28px;font-size:15px}
+  .cards{display:flex;flex-direction:column;gap:18px;width:100%;max-width:420px}
+  a.card{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:24px 22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .15s}
+  a.card:active{transform:scale(.98)}
+  .hakkekkyu{background:linear-gradient(135deg,#7a1f3d,#b03a5b)}
+  .kampo{background:linear-gradient(135deg,#1f5c46,#2e7d5b)}
+  .card h2{font-size:24px;margin-bottom:8px}
+  .card p{font-size:14px;line-height:1.7;opacity:.95}
+  .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:2px 12px;font-size:12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+  <h1>モリケンのゲーム</h1>
+  <p class="sub">遊びたいゲームを選んでね</p>
+  <div class="cards">
+    <a class="card hakkekkyu" href="hakkekkyu.html">
+      <span class="tag">5分・スマホ向け</span>
+      <h2>白血球サバイバー</h2>
+      <p>白血球になって病原体と戦うサバイバルゲーム。素材を集めて仲間を増やし、B細胞の抗体完成で無双しよう。抗生剤の使いすぎには注意。</p>
+    </a>
+    <a class="card kampo" href="./">
+      <span class="tag">対戦・漢方</span>
+      <h2>漢方ゲーム</h2>
+      <p>生薬カードを集めて漢方を成立させるカードゲーム。遊びながら漢方と生薬を覚えられる。</p>
+    </a>
+  </div>
+</body>
+</html>
