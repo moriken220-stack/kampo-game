@@ -55,6 +55,7 @@
     <div class="lbl" id="cells"></div>
   </div>
   <div id="toast"></div>
+  <button id="btnBgm" style="position:absolute;top:8px;right:10px;z-index:4;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer">♪ BGM ON</button>
   <button class="btn" id="btnAuto">オートファジー<small id="autoCd">素材を再利用＋回復</small></button>
   <button class="btn" id="btnAnti">抗生剤<small id="antiInfo">マップで拾う</small></button>
 
@@ -177,7 +178,7 @@ function newGame(){
     anti:0,antiUsed:0,resistance:0,resistantOn:false,
     fieldItems:[],fx:[], // 抗生剤1個・回復1個だけマップに落ちている／一時エフェクト
     autoCd:0,plasmidT:4,firstChoiceT:null,antibodyDoneT:null,seen:{},toast:"",toastT:0,choices:[],
-    magnetT:0,scrollX:0,scrollY:0,camX:0,camY:0
+    magnetT:0,hurtFx:0,scrollX:0,scrollY:0,camX:0,camY:0
   };
 }
 function placeFieldItems(g){
@@ -472,6 +473,7 @@ function update(dt){
   if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0;}
   G.fx=G.fx.filter(function(f){f.t-=dt;return f.t>0;});
   if(G.hurtCd>0)G.hurtCd-=dt;
+  if(G.hurtFx>0)G.hurtFx=Math.max(0,G.hurtFx-dt*2.6);
   // ダメージ数字
   G.floaters=G.floaters.filter(function(f){f.t-=dt;f.y-=34*dt;return f.t>0;});
   // 無双中：抗体Yの全方位バースト
@@ -516,7 +518,7 @@ function update(dt){
     e.y+=ey/ed*spd*dt+Math.sin(e.wob)*14*dt;
     if(e.hitCd>0)e.hitCd-=dt;
     var pd=Math.hypot(G.px-e.x,G.py-e.y);
-    if(pd<base.r+22&&e.hitCd<=0&&G.hurtCd<=0){G.hp-=base.dmg*(e.dmgMul||1);e.hitCd=0.9;G.hurtCd=0.45;}
+    if(pd<base.r+22&&e.hitCd<=0&&G.hurtCd<=0){G.hp-=base.dmg*(e.dmgMul||1);e.hitCd=0.9;G.hurtCd=0.45;G.hurtFx=1;}
   });
   // 細胞（1〜4体）が自動攻撃。2体目からは周回する
   for(var i=0;i<G.cells.length;i++){
@@ -661,6 +663,7 @@ function resize(){
 function draw(){
   if(!ctx||!G)return;
   ctx.setTransform(cv._sx,0,0,cv._sy,0,0);
+  if(G.hurtFx>0)ctx.translate((Math.random()-0.5)*12*G.hurtFx,(Math.random()-0.5)*12*G.hurtFx);
   ctx.clearRect(0,0,W,H);
   // 背景画像：序盤=血管内 → 中盤=体組織 → 後半=炎症部位
   var bgName=G.t<150?"bg_vessel":(G.t<235?"bg_tissue":"bg_inflamed");
@@ -777,6 +780,13 @@ function draw(){
     ctx.fillStyle="rgba(255,217,77,.95)";ctx.font="bold 34px sans-serif";
     ctx.fillText("抗体無双！ "+Math.ceil(G.musou),W/2,150);
   }
+  // 被ダメージエフェクト：画面の縁が赤く光る
+  if(G.hurtFx>0){
+    var vg=ctx.createRadialGradient(W/2,H/2,H*0.28,W/2,H/2,H*0.62);
+    vg.addColorStop(0,"rgba(255,30,50,0)");
+    vg.addColorStop(1,"rgba(255,30,50,"+(0.55*G.hurtFx)+")");
+    ctx.fillStyle=vg;ctx.fillRect(-16,-16,W+32,H+32);
+  }
 }
 
 function refreshHud(){
@@ -813,6 +823,48 @@ function updateChoiceButtons(){
 }
 function hideChoice(){var ch=document.getElementById("choice");if(ch)ch.style.display="none";}
 
+// ===== BGM（WebAudio生成ループ。外部ファイルなし）=====
+var bgm={ctx:null,on:true,timer:null,step:0,nextTime:0};
+var BGM_CHORDS=[[110,220,261.63,329.63],[87.31,174.61,220,261.63],[130.81,261.63,329.63,392],[82.41,164.81,246.94,329.63]]; // Am F C E
+function bgmNote(freq,time,dur,type,vol){
+  var o=bgm.ctx.createOscillator(),g=bgm.ctx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(vol,time);
+  g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+  o.connect(g);g.connect(bgm.master);o.start(time);o.stop(time+dur+0.02);
+}
+function bgmSchedule(){
+  if(!bgm.ctx)return;
+  var bpm=132+(G&&G.musou>0?30:(G&&G.t>180?14:0));
+  var spb=60/bpm/2; // 8分音符
+  while(bgm.nextTime<bgm.ctx.currentTime+0.25){
+    var bar=Math.floor(bgm.step/8)%4,beat=bgm.step%8;
+    var chord=BGM_CHORDS[bar],t=bgm.nextTime;
+    if(beat%2===0)bgmNote(chord[0],t,spb*1.8,"triangle",0.20); // ベース
+    var arp=[1,2,3,2,1,2,3,2][beat];
+    bgmNote(chord[arp]*2,t,spb*0.95,"square",0.045); // アルペジオ
+    if(G&&G.musou>0&&beat%2===1)bgmNote(chord[3]*4,t,spb*0.8,"square",0.035);
+    bgm.step++;bgm.nextTime+=spb;
+  }
+}
+function startBgm(){
+  if(bgm.ctx){if(bgm.ctx.state==="suspended")bgm.ctx.resume();return;}
+  try{
+    bgm.ctx=new (window.AudioContext||window.webkitAudioContext)();
+    bgm.master=bgm.ctx.createGain();bgm.master.gain.value=bgm.on?0.9:0;
+    bgm.master.connect(bgm.ctx.destination);
+    bgm.nextTime=bgm.ctx.currentTime+0.06;
+    bgm.timer=setInterval(bgmSchedule,90);
+  }catch(e){}
+}
+function toggleBgm(){
+  bgm.on=!bgm.on;
+  if(bgm.master)bgm.master.gain.value=bgm.on?0.9:0;
+  var el=document.getElementById("btnBgm");
+  if(el)el.textContent=bgm.on?"♪ BGM ON":"♪ BGM OFF";
+  if(bgm.on)startBgm();
+}
+
 // ===== 入力 =====
 function bindInput(){
   var wrap=document.getElementById("wrap"),dragging=false;
@@ -835,11 +887,12 @@ function bindInput(){
       applyChoice(pair[1]);hideChoice();refreshHud();
     });
   });
+  document.getElementById("btnBgm").addEventListener("click",function(){toggleBgm();});
   ["lv0","lv1","lv2"].forEach(function(id,idx){
     document.getElementById(id).addEventListener("click",function(){applyUpgrade(idx);refreshHud();});
   });
   document.getElementById("btnStart").addEventListener("click",function(){
-    document.getElementById("start").style.display="none";G=placeFieldItems(newGame());refreshHud();
+    document.getElementById("start").style.display="none";G=placeFieldItems(newGame());refreshHud();startBgm();
   });
   ["btnCodexStart","btnCodexEnd"].forEach(function(id){
     document.getElementById(id).addEventListener("click",function(){
@@ -850,7 +903,7 @@ function bindInput(){
     document.getElementById("codex").style.display="none";
   });
   document.getElementById("btnRetry").addEventListener("click",function(){
-    document.getElementById("end").style.display="none";G=placeFieldItems(newGame());refreshHud();
+    document.getElementById("end").style.display="none";G=placeFieldItems(newGame());refreshHud();startBgm();
   });
   window.addEventListener("resize",resize);
 }
