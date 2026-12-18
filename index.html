@@ -1073,6 +1073,168 @@ body.b-playing{overflow:hidden}
   #bFieldGrid .fcard .fname{font-size:min(15.5px,calc((100cqw - 36px)/4));letter-spacing:-.5px}
   #bFieldGrid .fcard.long .fname{font-size:min(15px,calc((100cqw - 36px)/5));letter-spacing:-.5px}
 }
+/* ===== PC layout (1024px and up): text position only =====
+   The phone layout above is untouched; every rule in this section is
+   gated behind min-width:1024px. On a wide screen the board used to
+   stretch to 1400px, so market/hand/action text sat small inside
+   oversized boxes, the action buttons were inset from the field
+   edges, and constituent chips packed raggedly at the left of their
+   panel. Here the whole board (opponent strip, field, market, hand,
+   actions) shares one centred column width and one left/right edge,
+   score + gold sit in a fixed-width block so the chip bands of both
+   players start at the same x, formula name / bonus / points share a
+   centred head band with the points pinned to the right edge, and
+   constituent chips form an equal-column grid that fills the panel.
+   No text is added to the battle screen and no rule or interaction
+   changes: tap = select/green-mark, long-press = detail, and the
+   green/blue/pink marks are exactly as before. */
+@media (min-width:1024px){
+  /* start screen: one column width, calmer line lengths */
+  .wrap{max-width:1240px;padding:28px 20px 48px}
+  #startScreen h1{font-size:40px;letter-spacing:.02em;margin:0 0 6px}
+  #startScreen .lead{font-size:17px;margin-bottom:20px}
+  #startScreen .panel{padding:24px 26px 28px;border-radius:20px}
+  #startScreen h2{font-size:22px;margin-bottom:14px}
+  .tier-grid{gap:14px;margin-bottom:22px}
+  .tier-card{padding:16px 18px;border-radius:18px}
+  .tier-card .tname{font-size:26px;line-height:1.25;white-space:nowrap}
+  .tier-card .taud{font-size:13px;margin-left:4px}
+  .tier-card .tmeta{font-size:14px;line-height:1.8;margin-top:8px;letter-spacing:-.02em}
+  .b-intro{font-size:17px;line-height:1.8;padding:20px 24px;margin-bottom:24px}
+  .start-icons{gap:10px;margin-top:16px}
+  .start-btn{max-width:560px;font-size:26px;padding:18px;border-radius:18px}
+  details.rules{padding:8px 26px}
+  details.rules summary{font-size:19px;padding:16px 0}
+  /* battle board: one centred column, shared edges */
+  .b-shell{max-width:1240px}
+  .b-main{gap:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .b-menu-btn{top:14px;right:max(20px,calc(50vw - 600px));width:40px;height:40px;min-height:40px;font-size:18px}
+  .b-strip{border-radius:14px}
+  #bOppPanel{height:48px;padding:0 58px 0 14px}
+  #bHandPanel{padding:6px 14px 10px}
+  #bMePanel{height:50px}
+  .b-strip .b-line{gap:10px}
+  /* score + gold in a fixed block: both chip bands start at the same x */
+  .b-fixed{flex:0 0 176px;justify-content:space-between;padding-right:14px;
+    border-right:1px solid var(--line)}
+  .b-pts{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+  .b-pts small{font-size:14px;margin-left:2px}
+  .b-chip{font-size:14.5px;line-height:1.35;padding:4px 11px 4px 8px;border-radius:9px;gap:5px}
+  .b-chip img{width:17px;height:17px;margin:0}
+  .b-chip.gold{font-size:15px;padding:5px 13px;font-variant-numeric:tabular-nums}
+  .b-scroll{gap:7px;padding:5px 2px 5px 4px}
+  .b-keep-card{height:40px;padding:3px 12px 3px 6px;gap:7px;border-radius:11px}
+  .b-keep-card img.kicon{width:30px;height:30px}
+  .b-keep-card .kname{font-size:18px;line-height:1.2}
+  .b-keep-card .kpts{font-size:14px;padding:2px 10px}
+  .b-keep-card .const{font-size:13.5px;line-height:1.45;padding:2px 8px 2px 3px}
+  .b-keep-card .const img{width:15px;height:15px}
+  .b-keep-card .info-btn{width:26px;height:26px;min-height:26px}
+  /* formula cards: name left, bonus + points right, one centred band */
+  #bFieldGrid{gap:10px}
+  .b-frow .b-field-grid{gap:12px}
+  #bFieldGrid .fcard{padding:12px;border-radius:18px;gap:8px}
+  #bFieldGrid .fcard .fhead{min-height:56px;padding:7px 12px;border-radius:12px;gap:10px;align-items:center}
+  #bFieldGrid .fcard .fname{font-size:min(34px,calc((100cqw - 192px)/4));
+    line-height:1.15;letter-spacing:.01em;white-space:nowrap}
+  #bFieldGrid .fcard.long .fname{font-size:min(34px,calc((100cqw - 192px)/5))}
+  #bFieldGrid .fcard .fbonus,#bFieldGrid .fcard .fpts{display:inline-flex;align-items:center;
+    justify-content:center;min-height:34px;border-radius:999px;white-space:nowrap;
+    font-variant-numeric:tabular-nums}
+  #bFieldGrid .fcard .fbonus{font-size:14px;padding:2px 11px}
+  #bFieldGrid .fcard .fpts{font-size:20px;padding:2px 14px}
+  /* constituent chips: equal columns filling the panel, icon + name
+     left-aligned on a shared baseline grid, names never clipped */
+  #bFieldGrid .fcard .consts{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));
+    gap:6px;align-content:start;padding:8px;border-radius:12px;max-height:64%}
+  #bFieldGrid .fcard .const{display:flex;align-items:center;justify-content:flex-start;gap:4px;
+    min-width:0;white-space:nowrap;font-size:15.5px;line-height:1.35;
+    padding:4px 7px 4px 3px;border-radius:8px}
+  #bFieldGrid .fcard .const img{width:17px;height:17px;flex:none}
+  /* the paid checkmark must not push a 3-character name out of its column */
+  #bFieldGrid .fcard .const.paid,#bFieldGrid .fcard .const.paid-disc{
+    font-size:13.5px;letter-spacing:-.5px;gap:3px;padding:4px 5px 4px 2px}
+  #bFieldGrid .fcard .const.paid img,#bFieldGrid .fcard .const.paid-disc img{width:14px;height:14px}
+  /* market + hand: icon and name centred as one block in the card */
+  #bMarketPanel{height:98px;padding:8px 10px;border-radius:14px}
+  .market-grid{gap:10px}
+  .mcard,.hcard{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:6px 4px;border-radius:13px}
+  .mcard .cimg{width:40px;height:40px;border-radius:11px;margin:0}
+  .hcard .cimg{width:36px;height:36px;border-radius:10px;margin:0}
+  .mcard .hname,.hcard .hname{font-size:21px;line-height:1.25;letter-spacing:.04em}
+  #bHandPanel .hand{height:82px;margin-top:6px;gap:10px;padding:8px 2px 4px}
+  .hwrap{flex:1 1 0;min-width:86px;max-width:156px}
+  .sel-badge{right:6px;bottom:6px;font-size:11.5px;padding:1px 7px}
+  .focus-badge{left:7px;bottom:7px}
+  .count-badge{top:-9px;right:-6px}
+  /* establish/keep control panel over the market row */
+  #bModeArea .mode-panel{padding:10px 16px;gap:8px;border-radius:14px}
+  #bModeArea .pick-row{gap:8px;justify-content:safe center;padding:3px}
+  #bModeArea .pick-row button{min-height:40px;padding:5px 14px;font-size:16px;border-radius:11px}
+  #bModeArea .mode-panel.keep-mode .pick-row button{min-height:48px;padding:8px 26px;font-size:18px}
+  /* actions: same edges as the field; two-button states centre instead
+     of stretching across the whole board */
+  #bActionBar{height:60px}
+  .action-bar-inner{gap:10px;max-width:none;justify-content:center}
+  .ab-btn{flex:1 1 0;max-width:300px;font-size:21px;letter-spacing:.1em;
+    border-radius:15px;padding:6px 12px}
+  .ab-btn small{font-size:14px;margin-left:8px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .ab-btn:not(:disabled):hover{filter:brightness(1.08)}
+  .pickable:hover{transform:translateY(-2px)}
+  /* detail / result / toast / drawer text */
+  .b-detail-card{max-width:520px;padding:28px}
+  .b-detail-card .dname{font-size:32px;line-height:1.25}
+  .b-detail-card .dmemo{font-size:17px;line-height:1.75}
+  .b-detail-card .consts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+  .b-detail-card .const{display:flex;align-items:center;justify-content:flex-start;gap:4px;
+    white-space:nowrap;font-size:15.5px;line-height:1.4;padding:4px 9px 4px 4px}
+  .b-detail-card .const img{width:18px;height:18px;flex:none}
+  .result-card{max-width:620px;padding:32px}
+  .result-table{font-size:17px}
+  #bSide{width:360px;padding:14px}
+  #bSide .log{font-size:14px;line-height:1.65}
+  #bToastArea{top:60px}
+  .b-toast{max-width:560px;padding:10px 12px}
+  .b-toast .ttitle{font-size:17px}
+  .b-toast .tmemo{font-size:14.5px;line-height:1.55}
+}
+/* short PC windows: keep the same alignment, give the height back
+   to the field instead of squeezing the cards */
+@media (min-width:1024px) and (max-height:760px){
+  .b-main{gap:6px;padding-top:6px;padding-bottom:6px}
+  .b-menu-btn{top:9px;width:36px;height:36px;min-height:36px}
+  #bOppPanel{height:42px}
+  #bMePanel{height:44px}
+  .b-pts{font-size:24px}
+  #bFieldGrid{gap:8px}
+  #bFieldGrid .fcard{padding:9px;gap:6px}
+  #bFieldGrid .fcard .fhead{min-height:48px;padding:5px 10px}
+  #bFieldGrid .fcard .fname{font-size:min(30px,calc((100cqw - 176px)/4))}
+  #bFieldGrid .fcard.long .fname{font-size:min(30px,calc((100cqw - 176px)/5))}
+  #bFieldGrid .fcard .fbonus,#bFieldGrid .fcard .fpts{min-height:30px}
+  #bFieldGrid .fcard .fbonus{font-size:13px;padding:2px 9px}
+  #bFieldGrid .fcard .fpts{font-size:18px;padding:2px 12px}
+  #bFieldGrid .fcard .consts{padding:6px;gap:5px}
+  #bFieldGrid .fcard .const{font-size:14.5px;padding:3px 6px 3px 3px}
+  #bFieldGrid .fcard .const img{width:16px;height:16px}
+  #bMarketPanel{height:84px;padding:6px 8px}
+  .mcard .cimg{width:32px;height:32px}
+  .hcard .cimg{width:30px;height:30px}
+  .mcard .hname,.hcard .hname{font-size:19px}
+  #bHandPanel .hand{height:68px;margin-top:4px;padding-top:6px}
+  #bActionBar{height:52px}
+  .ab-btn{font-size:19px}
+}
+/* very wide PC: widen the shared column a step, keep the alignment */
+@media (min-width:1600px){
+  .wrap,.b-shell{max-width:1320px}
+  .b-menu-btn{right:calc(50vw - 640px)}
+  #bFieldGrid .fcard .fname{font-size:min(36px,calc((100cqw - 192px)/4))}
+  #bFieldGrid .fcard.long .fname{font-size:min(36px,calc((100cqw - 192px)/5))}
+  .ab-btn{max-width:320px}
+}
+
 </style>
 </head>
 <body>
