@@ -1235,6 +1235,96 @@ body.b-playing{overflow:hidden}
   .ab-btn{max-width:320px}
 }
 
+
+/* ===== PC/tablet layout rework (641px and up; phone untouched) =====
+   The market/hand cards used to stack icon over name inside a fixed
+   height band, so at short PC windows the name spilled below the card
+   frame. Now market and hand crudes are horizontal cards (icon left,
+   name right, sized from the card's own width) that always fit their
+   frame, the hand band collapses when the hand is empty, and the
+   height that frees up goes to the field: constituent chips form a
+   fixed 4-column grid (3 on narrow cards) in a panel that may use
+   the card's full remaining height instead of stopping at 64%, so at
+   1024-1440px wide / 720px tall windows every constituent is visible
+   without scrolling. When a very short window still needs in-card
+   scroll, rows snap and a bottom fade shows only while more is
+   actually hidden below. Marks/interactions are unchanged. */
+@media (min-width:641px){
+  .b-main{gap:6px;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #bOppPanel{height:44px}
+  #bFieldGrid{gap:8px}
+  .b-frow .b-field-grid{gap:10px}
+  #bFieldGrid .fcard{padding:10px;gap:6px}
+  #bFieldGrid .fcard .fhead{min-height:50px;padding:6px 10px}
+  #bFieldGrid .fcard .fname{font-size:min(32px,calc((100cqw - 186px)/4))}
+  #bFieldGrid .fcard.long .fname{font-size:min(30px,calc((100cqw - 186px)/5))}
+  #bFieldGrid .fcard .fbonus{font-size:13px;padding:2px 9px;min-height:30px}
+  #bFieldGrid .fcard .fpts{font-size:18px;padding:2px 12px;min-height:30px}
+  #bFieldGrid .fcard .consts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-auto-rows:30px;gap:5px;align-content:start;flex:0 1 auto;margin-top:auto;
+    max-height:none;min-height:0;padding:6px;scroll-snap-type:y proximity}
+  #bFieldGrid .fcard .const{display:flex;align-items:center;gap:3px;min-width:0;
+    white-space:nowrap;overflow:hidden;font-size:clamp(12.5px,4.1cqw,15px);line-height:1.35;
+    padding:3px 4px 3px 2px;scroll-snap-align:start}
+  #bFieldGrid .fcard .const img{width:clamp(13px,4.3cqw,16px);height:clamp(13px,4.3cqw,16px);flex:none}
+  #bFieldGrid .fcard .const.paid,#bFieldGrid .fcard .const.paid-disc{
+    font-size:clamp(10.5px,3.4cqw,13px);letter-spacing:-.5px;gap:2px;padding:2px 3px 2px 1px}
+  #bFieldGrid .fcard .const.paid img,#bFieldGrid .fcard .const.paid-disc img{
+    width:clamp(11px,3.6cqw,14px);height:clamp(11px,3.6cqw,14px)}
+  /* fade only while constituents are actually hidden below the fold */
+  #bFieldGrid .fcard .consts.many-consts{-webkit-mask-image:none;mask-image:none}
+  #bFieldGrid .fcard .consts.scrollable{
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),rgba(0,0,0,.25));
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),rgba(0,0,0,.25))}
+  @container (max-width:310px){
+    #bFieldGrid .fcard .consts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  /* market + hand: horizontal crude cards, icon and name inside the frame */
+  #bMarketPanel{height:86px;padding:7px 9px}
+  .market-grid{gap:8px;height:100%}
+  .mwrap,.hwrap{container-type:inline-size}
+  #bMarketPanel .mcard,#bHandPanel .hcard{display:flex;flex-direction:row;
+    align-items:center;justify-content:center;gap:8px;padding:5px 8px;overflow:hidden}
+  #bMarketPanel .mcard .cimg{width:clamp(26px,24cqw,36px);height:clamp(26px,24cqw,36px);
+    border-radius:9px;margin:0;flex:none}
+  #bMarketPanel .mcard .hname{font-size:clamp(15px,13cqw,20px);line-height:1.25;white-space:nowrap}
+  #bHandPanel{padding:5px 10px 7px}
+  #bMePanel{height:44px}
+  #bHandPanel .hand{height:60px;margin-top:4px;gap:8px;padding:6px 2px 2px}
+  .hwrap{flex:1 1 0;min-width:104px;max-width:172px}
+  #bHandPanel .hcard .cimg{width:clamp(24px,23cqw,32px);height:clamp(24px,23cqw,32px);
+    border-radius:8px;margin:0;flex:none}
+  #bHandPanel .hcard .hname{font-size:clamp(14px,12.5cqw,19px);line-height:1.25;white-space:nowrap}
+  /* empty hand: the band shrinks to the score strip, field takes the rest */
+  #bHandPanel.hand-empty{padding-bottom:5px}
+  #bHandPanel.hand-empty .hand{display:none}
+  /* establish/keep controls overlay the market band: two compact rows */
+  #bModeArea .mode-panel{padding:6px 10px;gap:5px}
+  #bModeArea .pick-row button{min-height:32px;padding:3px 12px;font-size:15px}
+  #bModeArea .mode-panel.keep-mode .pick-row button{min-height:44px}
+  #bActionBar{height:54px}
+}
+@media (min-width:1024px) and (min-height:761px){
+  #bOppPanel{height:48px}
+  #bMarketPanel{height:92px}
+  #bMePanel{height:48px}
+  #bHandPanel .hand{height:64px}
+  #bFieldGrid .fcard .fhead{min-height:54px}
+  #bActionBar{height:58px}
+}
+@media (min-width:641px) and (max-height:680px){
+  #bOppPanel{height:40px}
+  #bMarketPanel{height:78px;padding:6px 8px}
+  #bMePanel{height:40px}
+  #bHandPanel .hand{height:54px}
+  #bFieldGrid .fcard{padding:8px}
+  #bFieldGrid .fcard .fhead{min-height:44px;padding:4px 9px}
+  #bFieldGrid .fcard .consts{grid-auto-rows:27px;padding:5px}
+  #bFieldGrid .fcard .const{font-size:clamp(12px,3.9cqw,14px)}
+  #bModeArea .mode-panel{padding:5px 9px}
+  #bModeArea .pick-row button{min-height:29px;font-size:14px}
+  #bActionBar{height:48px}
+}
 </style>
 </head>
 <body>
@@ -3040,6 +3130,13 @@ inner=
 }
 bar.innerHTML='<div class="action-bar-inner">'+inner+'</div>';
 }
+/* Bottom fade on a constituent panel only while chips are actually
+   hidden below (all visible = no fade, scrolled to the end = no fade). */
+function bSyncConstsFade(el){
+var hidden=el.scrollHeight>el.clientHeight+2&&el.scrollTop+el.clientHeight<el.scrollHeight-2;
+el.classList.toggle("scrollable",hidden);
+el.classList.toggle("at-end",!hidden);
+}
 function bRender(){
 if(!B) return;
 /* カード内スクロール位置は再描画で戻さない */
@@ -3051,7 +3148,7 @@ if(bFocusName&&!bFocusFormula()) bFocusName=null; /* 場・キープから消え
 var p=bHuman(),o=bAi(),focus=bFocusConsts();
 $("bOppPanel").className="b-strip"+((!B.over&&B.current===1)?" player-active":"");
 $("bOppPanel").innerHTML=bPlayerPanel(o,true);
-$("bHandPanel").className="b-strip"+((!B.over&&B.current===0)?" player-active":"");
+$("bHandPanel").className="b-strip"+((!B.over&&B.current===0)?" player-active":"")+(p.hand.length?"":" hand-empty");
 $("bMePanel").innerHTML=bPlayerPanel(p,false);
 function rowHtml(slots){
 return '<div class="b-frow"><div class="b-field-grid">'+slots.map(function(i){
@@ -3063,6 +3160,7 @@ $("bFieldGrid").innerHTML=rowHtml([0,1,2])+rowHtml([3,4,5]);
 document.querySelectorAll("#bFieldGrid .fcard[data-name] .consts").forEach(function(el){
 var name=el.parentNode.getAttribute("data-name");
 if(savedScroll[name]) el.scrollTop=savedScroll[name];
+bSyncConstsFade(el);
 /* 取るで光ったチップがカード内スクロールの下に隠れていたら見える位置へ */
 if(bMode.kind==="market"){
 var chip=el.querySelector(".const.take-const");
@@ -3275,10 +3373,13 @@ return null;
 /* カード内スクロールが最下部に達したら下端フェードを消す */
 document.addEventListener("scroll",function(e){
 var el=e.target;
-if(el&&el.classList&&el.classList.contains("many-consts")){
-el.classList.toggle("at-end",el.scrollTop+el.clientHeight>=el.scrollHeight-2);
+if(el&&el.classList&&el.classList.contains("consts")&&typeof bSyncConstsFade==="function"){
+bSyncConstsFade(el);
 }
 },true);
+window.addEventListener("resize",function(){
+document.querySelectorAll("#bFieldGrid .fcard .consts").forEach(bSyncConstsFade);
+});
 document.addEventListener("pointerdown",function(e){
 if(e.pointerType==="mouse"&&e.button!==0) return;
 lpFired=false; /* 前回の長押し状態を持ち越さない（閉じるボタン等でも必ずリセット） */
