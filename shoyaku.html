@@ -66,19 +66,20 @@ table.cmp td.na{color:#b3a284;text-align:center}
 <p class="note">ゴマ油・豚脂は刻みがないため原形画像を流用しています。
 イラストは生成画像のため、実物の鑑別には使えません。</p>
 <dialog id="d"><img id="di" alt=""><h2 id="dn"></h2><p class="meta" id="dp"></p>
-<p><a class="dl" id="ddl" href="#">この画像をダウンロード</a></p>
+<p><a class="dl" id="ddl" href="#">この画像をダウンロード</a></p><div id="dinfo"></div>
 <button class="btn close" id="dclose">閉じる</button></dialog>
-<script src="shoyaku-data1.js?v=20261220e"></script>
-<script src="shoyaku-data2.js?v=20261220e"></script>
-<script src="shoyaku-data3.js?v=20261220e"></script>
-<script src="shoyaku-data4.js?v=20261220e"></script>
-<script src="shoyaku-data5.js?v=20261220e"></script>
-<script src="kizami-data1.js?v=20261220e"></script>
-<script src="kizami-data2.js?v=20261220e"></script>
-<script src="kizami-data3.js?v=20261220e"></script>
-<script src="kizami-data4.js?v=20261220e"></script>
-<script src="kizami-data5.js?v=20261220e"></script>
-<script src="kizami-data6.js?v=20261220e"></script>
+<script src="shoyaku-data1.js?v=20261220f"></script>
+<script src="shoyaku-data2.js?v=20261220f"></script>
+<script src="shoyaku-data3.js?v=20261220f"></script>
+<script src="shoyaku-data4.js?v=20261220f"></script>
+<script src="shoyaku-data5.js?v=20261220f"></script>
+<script src="kizami-data1.js?v=20261220f"></script>
+<script src="kizami-data2.js?v=20261220f"></script>
+<script src="kizami-data3.js?v=20261220f"></script>
+<script src="kizami-data4.js?v=20261220f"></script>
+<script src="kizami-data5.js?v=20261220f"></script>
+<script src="kizami-data6.js?v=20261220f"></script>
+<script src="pdf-info-data.js?v=20261220f"></script>
 <script>
 function makeZip(entries, zipName){
  const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
@@ -174,6 +175,20 @@ function openDlg(c){
  const dl=document.getElementById('ddl');
  dl.href='data:image/jpeg;base64,'+b;
  dl.download=c.n+(mode==='genkei'?'_原形':'_刻み')+'.jpg';
+ const info=(window.PDF_INFO||{})[c.n];const di=document.getElementById('dinfo');
+ di.innerHTML='';
+ if(info){
+  const h3=document.createElement('h3');h3.textContent='生薬情報';di.appendChild(h3);
+  const tbl=document.createElement('table');tbl.className='cmp';
+  info.items.forEach(([k,v])=>{const tr=document.createElement('tr');
+   const th=document.createElement('th');th.textContent=k;th.style.textAlign='left';th.style.whiteSpace='nowrap';
+   const td=document.createElement('td');td.textContent=v;td.style.textAlign='left';
+   tr.appendChild(th);tr.appendChild(td);tbl.appendChild(tr);});
+  const wrap=document.createElement('div');wrap.className='cmpwrap';wrap.appendChild(tbl);di.appendChild(wrap);
+  const src=document.createElement('p');src.className='basis';
+  src.textContent='出典：mediceo JOURNAL「そこが知りたい漢方 生薬編」（'+info.sources.join('、')+'）';
+  di.appendChild(src);
+ }
  dlg.showModal();
 }
 document.getElementById('dclose').addEventListener('click',()=>dlg.close());
