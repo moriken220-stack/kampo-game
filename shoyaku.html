@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生薬カード119種（原形・刻み）</title><style>
+<title>生薬カード124種（原形・刻み）</title><style>
 body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
 h1{text-align:center;font-size:22px;margin:8px 0 4px}
 .sub{text-align:center;color:#8a7355;font-size:13px;margin:4px 0}
@@ -42,18 +42,18 @@ a.chip:hover{background:#f1e4c2}
 .info .eff{font-size:13px;line-height:1.65;color:#5d4630;margin:6px 0 10px}
 .hidden{display:none!important}
 </style></head><body>
-<h1>生薬カード119種</h1>
-<p class="sub">ツムラ医療用漢方129処方の原料生薬119種（画像116種＋画像未作成3種）<br>
+<h1>生薬カード124種</h1>
+<p class="sub">医療用漢方全148処方（ツムラ129＋他社19）の原料生薬124種<br>
 原形／刻みを切り替えて表示・タップで拡大・ダウンロードできます</p>
-<p class="sub"><a href="kampo.html">漢方129処方（キャラ＆情報カード）はこちら</a></p>
+<p class="sub"><a href="kampo.html">漢方148処方（キャラ＆情報カード）はこちら</a></p>
 <div class="toolbar">
 <button class="btn on" id="btn-genkei" aria-pressed="true">原形</button><button class="btn" id="btn-kizami" aria-pressed="false">刻み</button>
 <input id="q" placeholder="生薬名・部位で検索（例：甘草）">
-<button class="btn" id="zip">全部ダウンロード（原形116種・zip）</button>
+<button class="btn" id="zip">全部ダウンロード（原形124種・zip）</button>
 </div>
 <p class="count" id="count"></p>
 <div class="grid" id="g"></div>
-<p class="note">蒺藜子（当帰飲子）・ゴマ油・豚脂（紫雲膏）の3種は画像未作成です。
+<p class="note">ゴマ油・豚脂は刻みがないため原形画像を流用しています。
 イラストは生成画像のため、実物の鑑別には使えません。</p>
 <dialog id="d"><img id="di" alt=""><h2 id="dn"></h2><p class="meta" id="dp"></p>
 <p><a class="dl" id="ddl" href="#">この画像をダウンロード</a></p>
@@ -63,9 +63,6 @@ a.chip:hover{background:#f1e4c2}
 <script src="shoyaku-data3.js"></script>
 <script src="shoyaku-data4.js"></script>
 <script src="shoyaku-data5.js"></script>
-<script src="shoyaku-data6.js"></script>
-<script src="shoyaku-data7.js"></script>
-<script src="shoyaku-data8.js"></script>
 <script>
 function makeZip(entries, zipName){
  const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
@@ -101,7 +98,7 @@ function loadScripts(files){
  })),Promise.resolve());
 }
 
-const CRUDE=[{"n": "阿膠", "p": "動物（ロバ皮ゼラチン）", "m": false, "u": []}, {"n": "威霊仙", "p": "根・根茎", "m": false, "u": []}, {"n": "茵蔯蒿", "p": "全草（幼苗）", "m": false, "u": []}, {"n": "茴香", "p": "果実", "m": false, "u": []}, {"n": "延胡索", "p": "塊茎", "m": false, "u": []}, {"n": "黄耆", "p": "根", "m": false, "u": []}, {"n": "黄芩", "p": "根", "m": false, "u": []}, {"n": "黄柏", "p": "樹皮", "m": false, "u": []}, {"n": "黄連", "p": "根茎", "m": false, "u": []}, {"n": "遠志", "p": "根", "m": false, "u": []}, {"n": "艾葉", "p": "葉", "m": false, "u": []}, {"n": "何首烏", "p": "塊根", "m": false, "u": []}, {"n": "葛根", "p": "根", "m": false, "u": []}, {"n": "滑石", "p": "鉱物", "m": false, "u": []}, {"n": "瓜呂根", "p": "根", "m": false, "u": []}, {"n": "瓜呂仁", "p": "種子", "m": false, "u": []}, {"n": "乾姜", "p": "根茎", "m": false, "u": []}, {"n": "甘草", "p": "根・根茎", "m": false, "u": []}, {"n": "桔梗", "p": "根", "m": false, "u": []}, {"n": "菊花", "p": "花（頭花）", "m": false, "u": []}, {"n": "枳実", "p": "未熟果実", "m": false, "u": []}, {"n": "羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "杏仁", "p": "種子", "m": false, "u": []}, {"n": "苦参", "p": "根", "m": false, "u": []}, {"n": "荊芥", "p": "全草・花穂", "m": false, "u": []}, {"n": "桂皮", "p": "樹皮", "m": false, "u": []}, {"n": "膠飴", "p": "加工品（飴）", "m": false, "u": []}, {"n": "紅花", "p": "花（管状花）", "m": false, "u": []}, {"n": "香附子", "p": "根茎", "m": false, "u": []}, {"n": "粳米", "p": "種子（米）", "m": false, "u": []}, {"n": "厚朴", "p": "樹皮", "m": false, "u": []}, {"n": "呉茱萸", "p": "果実", "m": false, "u": []}, {"n": "牛膝", "p": "根", "m": false, "u": []}, {"n": "牛蒡子", "p": "果実", "m": false, "u": []}, {"n": "五味子", "p": "果実", "m": false, "u": []}, {"n": "柴胡", "p": "根", "m": false, "u": []}, {"n": "細辛", "p": "根・根茎", "m": false, "u": []}, {"n": "山査子", "p": "果実", "m": false, "u": []}, {"n": "山茱萸", "p": "果肉", "m": false, "u": []}, {"n": "山薬", "p": "根茎", "m": false, "u": []}, {"n": "縮砂", "p": "果実・種子", "m": false, "u": []}, {"n": "紫根", "p": "根", "m": false, "u": []}, {"n": "芍薬", "p": "根", "m": false, "u": []}, {"n": "車前子", "p": "種子", "m": false, "u": []}, {"n": "生姜", "p": "根茎", "m": false, "u": []}, {"n": "小麦", "p": "種子", "m": false, "u": []}, {"n": "升麻", "p": "根茎", "m": false, "u": []}, {"n": "辛夷", "p": "花蕾", "m": false, "u": []}, {"n": "石膏", "p": "鉱物", "m": false, "u": []}, {"n": "川芎", "p": "根茎", "m": false, "u": []}, {"n": "前胡", "p": "根", "m": false, "u": []}, {"n": "川骨", "p": "根茎", "m": false, "u": []}, {"n": "蝉退", "p": "動物（セミ抜け殻）", "m": false, "u": []}, {"n": "蒼朮", "p": "根茎", "m": false, "u": []}, {"n": "桑白皮", "p": "根皮", "m": false, "u": []}, {"n": "蘇木", "p": "心材（木部）", "m": false, "u": []}, {"n": "大黄", "p": "根茎", "m": false, "u": []}, {"n": "大棗", "p": "果実", "m": false, "u": []}, {"n": "沢瀉", "p": "塊茎", "m": false, "u": []}, {"n": "竹筎", "p": "茎の中間層", "m": false, "u": []}, {"n": "知母", "p": "根茎", "m": false, "u": []}, {"n": "茶葉", "p": "葉", "m": false, "u": []}, {"n": "釣藤鈎", "p": "枝（鈎）", "m": false, "u": []}, {"n": "猪苓", "p": "菌核", "m": false, "u": []}, {"n": "陳皮", "p": "果皮", "m": false, "u": []}, {"n": "天南星", "p": "塊茎", "m": false, "u": []}, {"n": "天麻", "p": "塊茎", "m": false, "u": []}, {"n": "天門冬", "p": "塊根", "m": false, "u": []}, {"n": "当帰", "p": "根", "m": false, "u": []}, {"n": "桃仁", "p": "種子", "m": false, "u": []}, {"n": "杜仲", "p": "樹皮", "m": false, "u": []}, {"n": "人参", "p": "根", "m": false, "u": []}, {"n": "忍冬", "p": "茎葉（蔓）", "m": false, "u": []}, {"n": "薄荷", "p": "全草", "m": false, "u": []}, {"n": "貝母", "p": "鱗茎", "m": false, "u": []}, {"n": "麦芽", "p": "発芽種子", "m": false, "u": []}, {"n": "麦門冬", "p": "塊根", "m": false, "u": []}, {"n": "半夏", "p": "塊茎", "m": false, "u": []}, {"n": "百合", "p": "鱗茎", "m": false, "u": []}, {"n": "白朮", "p": "根茎", "m": false, "u": []}, {"n": "白芷", "p": "根", "m": false, "u": []}, {"n": "枇杷葉", "p": "葉", "m": false, "u": []}, {"n": "檳榔子", "p": "種子", "m": false, "u": []}, {"n": "茯苓", "p": "菌核", "m": false, "u": []}, {"n": "防已", "p": "根", "m": false, "u": []}, {"n": "芒硝", "p": "鉱物（硫酸ナトリウム）", "m": false, "u": []}, {"n": "防風", "p": "根", "m": false, "u": []}, {"n": "樸そく", "p": "樹皮", "m": false, "u": []}, {"n": "牡丹皮", "p": "根皮", "m": false, "u": []}, {"n": "牡蠣", "p": "動物（貝殻）", "m": false, "u": []}, {"n": "麻黄", "p": "草質茎", "m": false, "u": []}, {"n": "麻子仁", "p": "果実", "m": false, "u": []}, {"n": "木通", "p": "茎（蔓）", "m": false, "u": []}, {"n": "木香", "p": "根", "m": false, "u": []}, {"n": "薏苡仁", "p": "種子", "m": false, "u": []}, {"n": "竜眼肉", "p": "果肉", "m": false, "u": []}, {"n": "竜骨", "p": "化石", "m": false, "u": []}, {"n": "良姜", "p": "根茎", "m": false, "u": []}, {"n": "連翹", "p": "果実", "m": false, "u": []}, {"n": "蓮肉", "p": "種子", "m": false, "u": []}, {"n": "胡麻", "p": "種子", "m": false, "u": []}, {"n": "晒蜜蝋", "p": "動物（蜜蝋）", "m": false, "u": []}, {"n": "山椒", "p": "果皮", "m": false, "u": []}, {"n": "地骨皮", "p": "根皮", "m": false, "u": []}, {"n": "炙甘草", "p": "根（蜜炙）", "m": false, "u": []}, {"n": "蘇葉", "p": "葉", "m": false, "u": []}, {"n": "丁子", "p": "花蕾", "m": false, "u": []}, {"n": "冬瓜子", "p": "種子", "m": false, "u": []}, {"n": "独活", "p": "根", "m": false, "u": []}, {"n": "浜防風", "p": "根", "m": false, "u": []}, {"n": "竜胆", "p": "根・根茎", "m": false, "u": []}, {"n": "和羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "地黄", "p": "根", "m": false, "u": []}, {"n": "附子末", "p": "根（加工）・粉末", "m": false, "u": []}, {"n": "山梔子", "p": "果実", "m": false, "u": []}, {"n": "酸棗仁", "p": "種子", "m": false, "u": []}, {"n": "蒺藜子", "p": "果実", "m": true, "u": ["当帰飲子"]}, {"n": "ゴマ油", "p": "加工品（油）", "m": true, "u": ["紫雲膏"]}, {"n": "豚脂", "p": "動物（脂肪）", "m": true, "u": ["紫雲膏"]}];
+const CRUDE=[{"n": "阿膠", "p": "動物（ロバ皮ゼラチン）", "m": false, "u": []}, {"n": "威霊仙", "p": "根・根茎", "m": false, "u": []}, {"n": "茵蔯蒿", "p": "全草（幼苗）", "m": false, "u": []}, {"n": "茴香", "p": "果実", "m": false, "u": []}, {"n": "延胡索", "p": "塊茎", "m": false, "u": []}, {"n": "黄耆", "p": "根", "m": false, "u": []}, {"n": "黄芩", "p": "根", "m": false, "u": []}, {"n": "黄柏", "p": "樹皮", "m": false, "u": []}, {"n": "黄連", "p": "根茎", "m": false, "u": []}, {"n": "遠志", "p": "根", "m": false, "u": []}, {"n": "艾葉", "p": "葉", "m": false, "u": []}, {"n": "何首烏", "p": "塊根", "m": false, "u": []}, {"n": "葛根", "p": "根", "m": false, "u": []}, {"n": "滑石", "p": "鉱物", "m": false, "u": []}, {"n": "瓜呂根", "p": "根", "m": false, "u": []}, {"n": "瓜呂仁", "p": "種子", "m": false, "u": []}, {"n": "乾姜", "p": "根茎", "m": false, "u": []}, {"n": "甘草", "p": "根・根茎", "m": false, "u": []}, {"n": "桔梗", "p": "根", "m": false, "u": []}, {"n": "菊花", "p": "花（頭花）", "m": false, "u": []}, {"n": "枳実", "p": "未熟果実", "m": false, "u": []}, {"n": "羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "杏仁", "p": "種子", "m": false, "u": []}, {"n": "苦参", "p": "根", "m": false, "u": []}, {"n": "荊芥", "p": "全草・花穂", "m": false, "u": []}, {"n": "桂皮", "p": "樹皮", "m": false, "u": []}, {"n": "膠飴", "p": "加工品（飴）", "m": false, "u": []}, {"n": "紅花", "p": "花（管状花）", "m": false, "u": []}, {"n": "香附子", "p": "根茎", "m": false, "u": []}, {"n": "粳米", "p": "種子（米）", "m": false, "u": []}, {"n": "厚朴", "p": "樹皮", "m": false, "u": []}, {"n": "呉茱萸", "p": "果実", "m": false, "u": []}, {"n": "牛膝", "p": "根", "m": false, "u": []}, {"n": "牛蒡子", "p": "果実", "m": false, "u": []}, {"n": "五味子", "p": "果実", "m": false, "u": []}, {"n": "柴胡", "p": "根", "m": false, "u": []}, {"n": "細辛", "p": "根・根茎", "m": false, "u": []}, {"n": "山査子", "p": "果実", "m": false, "u": []}, {"n": "山茱萸", "p": "果肉", "m": false, "u": []}, {"n": "山薬", "p": "根茎", "m": false, "u": []}, {"n": "縮砂", "p": "果実・種子", "m": false, "u": []}, {"n": "紫根", "p": "根", "m": false, "u": []}, {"n": "芍薬", "p": "根", "m": false, "u": []}, {"n": "車前子", "p": "種子", "m": false, "u": []}, {"n": "生姜", "p": "根茎", "m": false, "u": []}, {"n": "小麦", "p": "種子", "m": false, "u": []}, {"n": "升麻", "p": "根茎", "m": false, "u": []}, {"n": "辛夷", "p": "花蕾", "m": false, "u": []}, {"n": "石膏", "p": "鉱物", "m": false, "u": []}, {"n": "川芎", "p": "根茎", "m": false, "u": []}, {"n": "前胡", "p": "根", "m": false, "u": []}, {"n": "川骨", "p": "根茎", "m": false, "u": []}, {"n": "蝉退", "p": "動物（セミ抜け殻）", "m": false, "u": []}, {"n": "蒼朮", "p": "根茎", "m": false, "u": []}, {"n": "桑白皮", "p": "根皮", "m": false, "u": []}, {"n": "蘇木", "p": "心材（木部）", "m": false, "u": []}, {"n": "大黄", "p": "根茎", "m": false, "u": []}, {"n": "大棗", "p": "果実", "m": false, "u": []}, {"n": "沢瀉", "p": "塊茎", "m": false, "u": []}, {"n": "竹筎", "p": "茎の中間層", "m": false, "u": []}, {"n": "知母", "p": "根茎", "m": false, "u": []}, {"n": "茶葉", "p": "葉", "m": false, "u": []}, {"n": "釣藤鈎", "p": "枝（鈎）", "m": false, "u": []}, {"n": "猪苓", "p": "菌核", "m": false, "u": []}, {"n": "陳皮", "p": "果皮", "m": false, "u": []}, {"n": "天南星", "p": "塊茎", "m": false, "u": []}, {"n": "天麻", "p": "塊茎", "m": false, "u": []}, {"n": "天門冬", "p": "塊根", "m": false, "u": []}, {"n": "当帰", "p": "根", "m": false, "u": []}, {"n": "桃仁", "p": "種子", "m": false, "u": []}, {"n": "杜仲", "p": "樹皮", "m": false, "u": []}, {"n": "人参", "p": "根", "m": false, "u": []}, {"n": "忍冬", "p": "茎葉（蔓）", "m": false, "u": []}, {"n": "薄荷", "p": "全草", "m": false, "u": []}, {"n": "貝母", "p": "鱗茎", "m": false, "u": []}, {"n": "麦芽", "p": "発芽種子", "m": false, "u": []}, {"n": "麦門冬", "p": "塊根", "m": false, "u": []}, {"n": "半夏", "p": "塊茎", "m": false, "u": []}, {"n": "百合", "p": "鱗茎", "m": false, "u": []}, {"n": "白朮", "p": "根茎", "m": false, "u": []}, {"n": "白芷", "p": "根", "m": false, "u": []}, {"n": "枇杷葉", "p": "葉", "m": false, "u": []}, {"n": "檳榔子", "p": "種子", "m": false, "u": []}, {"n": "茯苓", "p": "菌核", "m": false, "u": []}, {"n": "防已", "p": "根", "m": false, "u": []}, {"n": "芒硝", "p": "鉱物（硫酸ナトリウム）", "m": false, "u": []}, {"n": "防風", "p": "根", "m": false, "u": []}, {"n": "樸そく", "p": "樹皮", "m": false, "u": []}, {"n": "牡丹皮", "p": "根皮", "m": false, "u": []}, {"n": "牡蠣", "p": "動物（貝殻）", "m": false, "u": []}, {"n": "麻黄", "p": "草質茎", "m": false, "u": []}, {"n": "麻子仁", "p": "果実", "m": false, "u": []}, {"n": "木通", "p": "茎（蔓）", "m": false, "u": []}, {"n": "木香", "p": "根", "m": false, "u": []}, {"n": "薏苡仁", "p": "種子", "m": false, "u": []}, {"n": "竜眼肉", "p": "果肉", "m": false, "u": []}, {"n": "竜骨", "p": "化石", "m": false, "u": []}, {"n": "良姜", "p": "根茎", "m": false, "u": []}, {"n": "連翹", "p": "果実", "m": false, "u": []}, {"n": "蓮肉", "p": "種子", "m": false, "u": []}, {"n": "胡麻", "p": "種子", "m": false, "u": []}, {"n": "晒蜜蝋", "p": "動物（蜜蝋）", "m": false, "u": []}, {"n": "山椒", "p": "果皮", "m": false, "u": []}, {"n": "地骨皮", "p": "根皮", "m": false, "u": []}, {"n": "炙甘草", "p": "根（蜜炙）", "m": false, "u": []}, {"n": "蘇葉", "p": "葉", "m": false, "u": []}, {"n": "丁子", "p": "花蕾", "m": false, "u": []}, {"n": "冬瓜子", "p": "種子", "m": false, "u": []}, {"n": "独活", "p": "根", "m": false, "u": []}, {"n": "浜防風", "p": "根", "m": false, "u": []}, {"n": "竜胆", "p": "根・根茎", "m": false, "u": []}, {"n": "和羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "地黄", "p": "根", "m": false, "u": []}, {"n": "附子末", "p": "根（加工）・粉末", "m": false, "u": []}, {"n": "山梔子", "p": "果実", "m": false, "u": []}, {"n": "酸棗仁", "p": "種子", "m": false, "u": []}, {"n": "蒺藜子", "p": "果実", "m": false, "u": []}, {"n": "ゴマ油", "p": "加工品（油）", "m": false, "u": []}, {"n": "豚脂", "p": "動物（脂肪）", "m": false, "u": []}, {"n": "烏薬", "p": "根", "m": false, "u": []}, {"n": "益母草", "p": "全草", "m": false, "u": []}, {"n": "橘皮", "p": "果皮", "m": false, "u": []}, {"n": "加工ブシ", "p": "根（加工）", "m": false, "u": []}, {"n": "桂枝", "p": "若枝", "m": false, "u": []}];
 const KIZAMI_FILES=["kizami-data1.js", "kizami-data2.js", "kizami-data3.js", "kizami-data4.js", "kizami-data5.js", "kizami-data6.js"];
 const GENKEI={};(window.CARDS||[]).forEach(([n,b])=>GENKEI[n]=b);
 let KIZAMI=null,mode='genkei';
@@ -149,7 +146,7 @@ function applyFilter(){
   const hit=!v||c.n.includes(v)||c.p.includes(v);
   fig.style.display=hit?'':'none';if(hit)shown++;
  });
- count.textContent=shown+'種を表示中（全'+CRUDE.length+'種・画像116種＋画像未作成3種）';
+ count.textContent=shown+'種を表示中（全'+CRUDE.length+'種）';
 }
 q.addEventListener('input',applyFilter);applyFilter();
 function openDlg(c){
@@ -170,7 +167,7 @@ function setMode(m){
  mode=m;
  btnG.classList.toggle('on',m==='genkei');btnK.classList.toggle('on',m==='kizami');
  btnG.setAttribute('aria-pressed',m==='genkei');btnK.setAttribute('aria-pressed',m==='kizami');
- zipBtn.textContent=m==='genkei'?'全部ダウンロード（原形116種・zip）':'全部ダウンロード（刻み116種・zip）';
+ zipBtn.textContent=m==='genkei'?'全部ダウンロード（原形124種・zip）':'全部ダウンロード（刻み116種・zip）';
  cards.forEach(({img})=>{if(img&&img.dataset.seen)fill(img);});
 }
 function ensureKizami(){
@@ -187,10 +184,10 @@ btnK.addEventListener('click',()=>{
   .catch(()=>{btnK.disabled=false;btnK.textContent='刻み（読み込み失敗）';});
 });
 zipBtn.addEventListener('click',()=>{
- if(mode==='genkei'){makeZip(window.CARDS,'生薬カード116種.zip');return;}
+ if(mode==='genkei'){makeZip(window.CARDS,'生薬カード124種.zip');return;}
  zipBtn.disabled=true;
  ensureKizami().then(()=>{zipBtn.disabled=false;
-  makeZip(window.KIZAMI,'生薬カード116種_刻み.zip');})
+  makeZip(window.KIZAMI,'生薬カード124種_刻み.zip');})
   .catch(()=>{zipBtn.disabled=false;});
 });
 function applyHash(){
