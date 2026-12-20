@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漢方構成生薬カード20種</title><style>
+body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
+h1{text-align:center;font-size:22px}.sub{text-align:center;color:#8a7355;font-size:13px}
+input{display:block;margin:14px auto;padding:10px 14px;width:min(420px,90%);border:1px solid #d8c9a8;border-radius:24px;font-size:16px}
+.card{background:#fffdf6;border:1px solid #e5d9bd;border-radius:16px;padding:14px;margin:14px auto;max-width:900px}
+.card h2{margin:0;font-size:20px}.reading{color:#8a7355;font-size:13px;margin-left:8px}
+.memo{color:#6b543a;font-size:14px;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.item{width:104px;text-align:center}.item img{width:104px;height:104px;object-fit:cover;border-radius:10px}
+.item span{font-size:13px;font-weight:bold}
+a{color:#9a6b2f}
+</style></head><body><h1>漢方構成生薬カード</h1><p class="sub">初級20処方・構成生薬をイラストで　<a href="shoyaku.html">生薬116種はこちら</a></p>
+<input id="q" placeholder="漢方名・生薬名で検索">
+<div id="list"></div>
+<script src="shoyaku-data1.js"></script><script src="shoyaku-data2.js"></script><script src="shoyaku-data3.js"></script><script src="shoyaku-data4.js"></script><script src="shoyaku-data5.js"></script><script src="shoyaku-data6.js"></script><script src="shoyaku-data7.js"></script><script src="shoyaku-data8.js"></script>
+<script>
+const IMG={};window.CARDS.forEach(([n,b])=>IMG[n]=b);
+const F={"五苓散": {"c": ["沢瀉", "茯苓", "猪苓", "白朮", "桂皮"], "r": "ごれいさん", "m": "むくみ・下痢・頭痛など、水の巡りが悪い時に。"}, "八味地黄丸": {"c": ["地黄", "山茱萸", "山薬", "沢瀉", "茯苓", "牡丹皮", "桂皮", "附子末"], "r": "はちみじおうがん", "m": "冷えと腰・足の弱り、夜間尿など加齢のサインに。"}, "六君子湯": {"c": ["人参", "白朮", "茯苓", "半夏", "陳皮", "大棗", "生姜", "甘草"], "r": "りっくんしとう", "m": "胃もたれ・食欲不振など、胃腸が弱っている時に。"}, "大黄甘草湯": {"c": ["大黄", "甘草"], "r": "だいおうかんぞうとう", "m": "便が硬くて出にくい、便秘の時に。"}, "小柴胡湯": {"c": ["柴胡", "黄芩", "半夏", "生姜", "大棗", "人参", "甘草"], "r": "しょうさいことう", "m": "風邪が長引く、寒気と熱が交互に来るような時に。"}, "小青竜湯": {"c": ["半夏", "乾姜", "甘草", "桂皮", "五味子", "細辛", "芍薬", "麻黄"], "r": "しょうせいりゅうとう", "m": "水っぽい鼻水・くしゃみ・咳など、冷えて水があふれる時に。"}, "当帰芍薬散": {"c": ["当帰", "川芎", "芍薬", "茯苓", "蒼朮", "沢瀉"], "r": "とうきしゃくやくさん", "m": "冷え・むくみ・めまいなど、血と水の巡りが悪い時に。"}, "抑肝散": {"c": ["柴胡", "釣藤鈎", "甘草", "茯苓", "川芎", "当帰", "白朮"], "r": "よくかんさん", "m": "イライラ・神経の高ぶり・眠れないような時に。"}, "柴苓湯": {"c": ["柴胡", "半夏", "黄芩", "人参", "甘草", "生姜", "大棗", "沢瀉", "猪苓", "茯苓", "白朮", "桂皮"], "r": "さいれいとう", "m": "小柴胡湯＋五苓散。長引く熱と水の滞りが重なった時に。"}, "桂枝茯苓丸": {"c": ["桂皮", "茯苓", "牡丹皮", "桃仁", "芍薬"], "r": "けいしぶくりょうがん", "m": "肩こり・頭痛・月経の不調など、血の巡りが滞る時に。"}, "桔梗湯": {"c": ["桔梗", "甘草"], "r": "ききょうとう", "m": "喉が腫れて痛い、痰がからむような時に。"}, "牛車腎気丸": {"c": ["地黄", "山茱萸", "山薬", "茯苓", "牡丹皮", "沢瀉", "桂皮", "附子末", "牛膝", "車前子"], "r": "ごしゃじんきがん", "m": "八味地黄丸に牛膝・車前子。足腰の弱りとむくみに。"}, "猪苓湯": {"c": ["猪苓", "茯苓", "沢瀉", "阿膠", "滑石"], "r": "ちょれいとう", "m": "排尿時の痛み・残尿感など、尿のトラブルに。"}, "芍薬甘草湯": {"c": ["芍薬", "甘草"], "r": "しゃくやくかんぞうとう", "m": "こむら返りなど、筋肉が急につった時に。"}, "葛根湯": {"c": ["葛根", "麻黄", "大棗", "桂皮", "芍薬", "甘草", "生姜"], "r": "かっこんとう", "m": "汗をかかない風邪の初期。寒気と首・肩のこわばりに。"}, "補中益気湯": {"c": ["人参", "白朮", "黄耆", "当帰", "陳皮", "大棗", "柴胡", "升麻", "甘草", "生姜"], "r": "ほちゅうえっきとう", "m": "疲れやすい・食欲がないなど、元気が落ちた時に。"}, "麦門冬湯": {"c": ["麦門冬", "半夏", "人参", "粳米", "大棗", "甘草"], "r": "ばくもんどうとう", "m": "喉の乾燥と、痰が切れにくい咳が続く時に。"}, "麻子仁丸": {"c": ["麻子仁", "大黄", "枳実", "厚朴", "杏仁", "芍薬"], "r": "ましにんがん", "m": "腸が乾いて便が硬い、コロコロ便秘の時に。"}, "麻黄湯": {"c": ["麻黄", "杏仁", "桂皮", "甘草"], "r": "まおうとう", "m": "寒気・発熱・体の痛みが強い風邪の初期に、汗をかかせて。"}, "黄連解毒湯": {"c": ["黄芩", "黄連", "山梔子", "黄柏"], "r": "おうれんげどくとう", "m": "のぼせ・イライラ・顔の赤みなど、熱がこもった時に。"}};
+const list=document.getElementById('list');
+Object.entries(F).forEach(([name,f])=>{
+ const div=document.createElement('div');div.className='card';div.dataset.text=name+f.c.join('');
+ div.innerHTML=`<h2>${name}<span class="reading">${f.r}・${f.c.length}味</span></h2><p class="memo">${f.m}</p><div class="row">`+
+  f.c.map(c=>`<div class="item"><img src="data:image/jpeg;base64,${IMG[c]||''}" alt="${c}"><span>${c}</span></div>`).join('')+'</div>';
+ list.appendChild(div);
+});
+document.getElementById('q').oninput=e=>document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.text.includes(e.target.value)?'':'none');
+</script></body></html>
