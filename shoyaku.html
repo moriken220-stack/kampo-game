@@ -14,4 +14,38 @@ const g=document.getElementById('g');
 window.CARDS.forEach(([n,b])=>{const f=document.createElement('figure');f.innerHTML=`<img src="data:image/jpeg;base64,${b}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption><a href="data:image/jpeg;base64,${b}" download="${n}.jpg">ダウンロード</a>`;g.appendChild(f);});
 const q=document.getElementById('q');q.oninput=()=>document.querySelectorAll('figure').forEach(f=>f.style.display=f.textContent.includes(q.value)?'':'none');
 const d=document.getElementById('d');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{document.getElementById('di').src=i.src;document.getElementById('dn').textContent=i.alt;d.showModal();});d.onclick=()=>d.close();
-</script></body></html>
+</script></body></html><script>
+// 全116種をzipでダウンロード（読み込み済み画像から生成）
+(function(){
+const btn=document.createElement('button');btn.textContent='全部ダウンロード（zip）';
+btn.style.cssText='display:block;margin:0 auto 14px;padding:10px 22px;border:1px solid #d8c9a8;border-radius:24px;background:#fffdf6;color:#4a3520;font-size:15px;cursor:pointer';
+document.querySelector('.grid').before(btn);
+const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
+const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+btn.onclick=()=>{
+ const enc=new TextEncoder();let offset=0;const parts=[],central=[];
+ for(const [name,b64] of window.CARDS){
+  const bin=atob(b64),data=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+  const fname=enc.encode(name+'.jpg'),crc=crc32(data);
+  const head=new DataView(new ArrayBuffer(30));
+  head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+  head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+  head.setUint16(26,fname.length,true);
+  parts.push(new Uint8Array(head.buffer),fname,data);
+  const cen=new DataView(new ArrayBuffer(46));
+  cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+  cen.setUint16(28,fname.length,true);cen.setUint32(42,offset,true);
+  central.push(new Uint8Array(cen.buffer),fname);
+  offset+=30+fname.length+data.length;
+ }
+ const cenSize=central.reduce((s,p)=>s+p.length,0);
+ const end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,window.CARDS.length,true);end.setUint16(10,window.CARDS.length,true);
+ end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+ const blob=new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='生薬カード116種.zip';a.click();
+};
+})();
+</script>
