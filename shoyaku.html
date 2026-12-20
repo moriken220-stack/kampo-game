@@ -51,6 +51,14 @@ table.cmp td:first-child{text-align:left;font-weight:bold}
 table.cmp td.diff{background:#fbe3c5;color:#8a4b00;font-weight:bold}
 table.cmp td.na{color:#b3a284;text-align:center}
 .cmpwrap{overflow-x:auto}
+.filters{max-width:1100px;margin:4px auto;text-align:left}
+.frow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.frow b{font-size:13px;color:#8a7355;min-width:52px}
+.fchip{border:1px solid #d8c9a8;background:#fffdf6;color:#4a3520;border-radius:16px;padding:4px 12px;font-size:13px;cursor:pointer}
+.fchip.on{background:#9a6b2f;color:#fff;border-color:#9a6b2f}
+.grade{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:bold;color:#fff;margin-left:6px;vertical-align:2px}
+.grade.上品{background:#7a9a3d}.grade.中品{background:#b08a2e}.grade.下品{background:#a04a3a}
+.seimiline{font-size:12px;color:#8a7355}
 </style></head><body>
 <h1>生薬カード129種</h1>
 <p class="sub">医療用漢方全148処方（ツムラ129＋他社19）の原料生薬129種<br>
@@ -61,6 +69,7 @@ table.cmp td.na{color:#b3a284;text-align:center}
 <input id="q" placeholder="生薬名・部位で検索（例：甘草）">
 <button class="btn" id="zip">全部ダウンロード（原形129種・zip）</button>
 </div>
+<div class="filters" id="filters"></div>
 <p class="count" id="count"></p>
 <div class="grid" id="g"></div>
 <p class="note">ゴマ油・豚脂は刻みがないため原形画像を流用しています。
@@ -68,18 +77,19 @@ table.cmp td.na{color:#b3a284;text-align:center}
 <dialog id="d"><img id="di" alt=""><h2 id="dn"></h2><p class="meta" id="dp"></p>
 <p><a class="dl" id="ddl" href="#">この画像をダウンロード</a></p><div id="dinfo"></div>
 <button class="btn close" id="dclose">閉じる</button></dialog>
-<script src="shoyaku-data1.js?v=20261220g"></script>
-<script src="shoyaku-data2.js?v=20261220g"></script>
-<script src="shoyaku-data3.js?v=20261220g"></script>
-<script src="shoyaku-data4.js?v=20261220g"></script>
-<script src="shoyaku-data5.js?v=20261220g"></script>
-<script src="kizami-data1.js?v=20261220g"></script>
-<script src="kizami-data2.js?v=20261220g"></script>
-<script src="kizami-data3.js?v=20261220g"></script>
-<script src="kizami-data4.js?v=20261220g"></script>
-<script src="kizami-data5.js?v=20261220g"></script>
-<script src="kizami-data6.js?v=20261220g"></script>
-<script src="pdf-info-data.js?v=20261220g"></script>
+<script src="shoyaku-data1.js?v=20261220h"></script>
+<script src="shoyaku-data2.js?v=20261220h"></script>
+<script src="shoyaku-data3.js?v=20261220h"></script>
+<script src="shoyaku-data4.js?v=20261220h"></script>
+<script src="shoyaku-data5.js?v=20261220h"></script>
+<script src="kizami-data1.js?v=20261220h"></script>
+<script src="kizami-data2.js?v=20261220h"></script>
+<script src="kizami-data3.js?v=20261220h"></script>
+<script src="kizami-data4.js?v=20261220h"></script>
+<script src="kizami-data5.js?v=20261220h"></script>
+<script src="kizami-data6.js?v=20261220h"></script>
+<script src="pdf-info-data.js?v=20261220h"></script>
+<script src="seimi-data.js?v=20261220h"></script>
 <script>
 function makeZip(entries, zipName){
  const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
@@ -123,6 +133,40 @@ let mode='genkei';
 const grid=document.getElementById('g'),q=document.getElementById('q'),
  count=document.getElementById('count'),dlg=document.getElementById('d');
 const cards=[];
+const SEIMI=window.SEIMI||{};
+const FORMULA_NAMES=["葛根湯", "葛根湯加川芎辛夷", "乙字湯", "安中散", "十味敗毒湯", "八味地黄丸", "大柴胡湯", "小柴胡湯", "柴胡桂枝湯", "柴胡桂枝乾姜湯", "柴胡加竜骨牡蛎湯", "半夏瀉心湯", "黄連解毒湯", "半夏厚朴湯", "五苓散", "桂枝加朮附湯", "小青竜湯", "防已黄耆湯", "小半夏加茯苓湯", "消風散", "当帰芍薬散", "加味逍遙散", "桂枝茯苓丸", "桂枝加竜骨牡蛎湯", "麻黄湯", "越婢加朮湯", "麦門冬湯", "真武湯", "呉茱萸湯", "人参湯", "大黄牡丹皮湯", "白虎加人参湯", "四逆散", "木防已湯", "半夏白朮天麻湯", "当帰四逆加呉茱萸生姜湯", "苓桂朮甘湯", "猪苓湯", "補中益気湯", "六君子湯", "桂枝湯", "七物降下湯", "釣藤散", "十全大補湯", "荊芥連翹湯", "潤腸湯", "薏苡仁湯", "疎経活血湯", "抑肝散", "麻杏甘石湯", "五淋散", "温清飲", "清上防風湯", "治頭瘡一方", "桂枝加芍薬湯", "桃核承気湯", "防風通聖散", "五積散", "炙甘草湯", "帰脾湯", "参蘇飲", "女神散", "芍薬甘草湯", "茯苓飲", "香蘇散", "四物湯", "甘麦大棗湯", "柴陥湯", "調胃承気湯", "四君子湯", "竜胆瀉肝湯", "芎帰膠艾湯", "麻杏薏甘湯", "平胃散", "柴胡清肝湯", "二陳湯", "桂枝人参湯", "抑肝散加陳皮半夏", "大黄甘草湯", "神秘湯", "当帰飲子", "六味丸", "二朮湯", "治打撲一方", "清肺湯", "竹筎温胆湯", "滋陰至宝湯", "滋陰降火湯", "五虎湯", "柴朴湯", "大防風湯", "黄耆建中湯", "小建中湯", "大建中湯", "升麻葛根湯", "当帰湯", "酸棗仁湯", "辛夷清肺湯", "通導散", "温経湯", "牛車腎気丸", "人参養栄湯", "小柴胡湯加桔梗石膏", "立効散", "清心蓮子飲", "猪苓湯合四物湯", "三黄瀉心湯", "柴苓湯", "胃苓湯", "茯苓飲合半夏厚朴湯", "茵蔯五苓散", "苓姜朮甘湯", "苓甘姜味辛夏仁湯", "黄連湯", "三物黄芩湯", "排膿散及湯", "当帰建中湯", "川芎茶調散", "桂枝茯苓丸加薏苡仁", "麻子仁丸", "麻黄附子細辛湯", "啓脾湯", "大承気湯", "桂枝加芍薬大黄湯", "茵蔯蒿湯", "清暑益気湯", "加味帰脾湯", "桔梗湯", "紫雲膏", "芍薬甘草附子湯", "葛根加朮附湯", "附子理中湯", "桂芍知母湯", "当帰芍薬散加附子", "大柴胡湯去大黄", "黄芩湯", "九味檳榔湯", "梔子柏皮湯", "腸癰湯", "桔梗石膏", "桂枝加苓朮附湯", "甘草湯", "四苓湯", "芎帰調血飲", "桂枝加黄耆湯", "桂枝加葛根湯", "桂枝加厚朴杏仁湯", "桂麻各半湯"];
+const sel={kan:new Set(),taste:new Set(),organ:new Set()};
+(function buildFilters(){
+ const box=document.getElementById('filters');
+ const groups=[['kan','寒熱',['寒','涼','平','温','熱']],
+  ['taste','五味',['酸','苦','甘','辛','鹹']],
+  ['organ','帰経',['肺','大腸','胃','脾','心','小腸','膀胱','腎','心包','三焦','胆','肝']]];
+ groups.forEach(([key,label,vals])=>{
+  const row=document.createElement('div');row.className='frow';
+  const b=document.createElement('b');b.textContent=label;row.appendChild(b);
+  vals.forEach(v=>{
+   const btn=document.createElement('button');btn.className='fchip';btn.textContent=v;
+   btn.addEventListener('click',()=>{
+    if(sel[key].has(v))sel[key].delete(v);else sel[key].add(v);
+    btn.classList.toggle('on',sel[key].has(v));applyFilter();
+   });
+   row.appendChild(btn);
+  });
+  box.appendChild(row);
+ });
+ const row=document.createElement('div');row.className='frow';
+ const b=document.createElement('b');row.appendChild(b);
+ const clr=document.createElement('button');clr.className='fchip';clr.textContent='フィルタ解除';
+ clr.addEventListener('click',()=>{
+  Object.values(sel).forEach(x=>x.clear());
+  box.querySelectorAll('.fchip.on').forEach(x=>x.classList.remove('on'));
+  applyFilter();
+ });
+ row.appendChild(clr);
+ const note=document.createElement('span');note.className='seimiline';
+ note.textContent='性味・帰経が未確認の生薬はフィルタで除外されます';
+ row.appendChild(note);box.appendChild(row);
+})();
 function b64of(name){return mode==='genkei'?GENKEI[name]:(KIZAMI?KIZAMI[name]:null);}
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
  es.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen='1';fill(e.target);io.unobserve(e.target);}});
@@ -145,7 +189,16 @@ CRUDE.forEach(c=>{
   fig.appendChild(img);
   if(io)io.observe(img);else{img.dataset.seen='1';fill(img);}
  }
- const cap=document.createElement('figcaption');cap.textContent=c.n;fig.appendChild(cap);
+ const cap=document.createElement('figcaption');cap.textContent=c.n;
+ const sm=SEIMI[c.n];
+ if(sm&&sm.grade){const gb=document.createElement('span');
+  gb.className='grade '+sm.grade;gb.textContent=sm.grade;cap.appendChild(gb);}
+ fig.appendChild(cap);
+ if(sm&&(sm.seimi||sm.kikei)){
+  const sl=document.createElement('div');sl.className='seimiline';
+  sl.textContent=[sm.seimi,sm.kikei?('帰経：'+sm.kikei):''].filter(Boolean).join('／');
+  fig.appendChild(sl);
+ }
  const part=document.createElement('div');part.className='part';part.textContent=c.p;fig.appendChild(part);
  if(!c.m){
   dl=document.createElement('a');dl.className='dl';dl.textContent='ダウンロード';
@@ -161,7 +214,11 @@ CRUDE.forEach(c=>{
 function applyFilter(){
  const v=q.value.trim();let shown=0;
  cards.forEach(({c,fig})=>{
-  const hit=!v||c.n.includes(v)||c.p.includes(v);
+  const sm=SEIMI[c.n]||{};
+  const hit=(!v||c.n.includes(v)||c.p.includes(v))
+   &&(!sel.kan.size||sel.kan.has(sm.kan))
+   &&(!sel.taste.size||(sm.tastes||[]).some(t=>sel.taste.has(t)))
+   &&(!sel.organ.size||(sm.organs||[]).some(o=>sel.organ.has(o)));
   fig.style.display=hit?'':'none';if(hit)shown++;
  });
  count.textContent=shown+'種を表示中（全'+CRUDE.length+'種）';
@@ -182,12 +239,39 @@ function openDlg(c){
   const tbl=document.createElement('table');tbl.className='cmp';
   info.items.forEach(([k,v])=>{const tr=document.createElement('tr');
    const th=document.createElement('th');th.textContent=k;th.style.textAlign='left';th.style.whiteSpace='nowrap';
-   const td=document.createElement('td');td.textContent=v;td.style.textAlign='left';
+   const td=document.createElement('td');td.style.textAlign='left';
+   if(k==='主な漢方処方'){
+    v.split('、').forEach((part,i)=>{
+     if(i)td.appendChild(document.createTextNode('、'));
+     const nm=part.trim();
+     if(FORMULA_NAMES.includes(nm)){
+      const a=document.createElement('a');
+      a.href='kampo.html#'+encodeURIComponent(nm);a.textContent=nm;
+      a.style.color='#9a6b2f';td.appendChild(a);
+     }else td.appendChild(document.createTextNode(part));
+    });
+   }else td.textContent=v;
    tr.appendChild(th);tr.appendChild(td);tbl.appendChild(tr);});
   const wrap=document.createElement('div');wrap.className='cmpwrap';wrap.appendChild(tbl);di.appendChild(wrap);
   const src=document.createElement('p');src.className='basis';
   src.textContent='出典：mediceo JOURNAL「そこが知りたい漢方 生薬編」（'+info.sources.join('、')+'）';
   di.appendChild(src);
+ }
+ const sm2=SEIMI[c.n];
+ if(sm2&&(sm2.seimi||sm2.kikei||sm2.grade)){
+  const h3=document.createElement('h3');h3.textContent='性味・帰経';di.appendChild(h3);
+  const pp=document.createElement('p');
+  pp.textContent=[sm2.seimi?('性味：'+sm2.seimi):'',
+   sm2.kikei?('帰経：'+sm2.kikei):'',
+   sm2.grade?('神農本草経：'+sm2.grade):''].filter(Boolean).join('／');
+  di.appendChild(pp);
+  if(sm2.src_url){
+   const src2=document.createElement('p');src2.className='basis';
+   src2.appendChild(document.createTextNode('性味・帰経の出典：'));
+   const a=document.createElement('a');a.href=sm2.src_url;a.target='_blank';
+   a.rel='noopener';a.textContent=sm2.src_url;src2.appendChild(a);
+   di.appendChild(src2);
+  }
  }
  dlg.showModal();
 }

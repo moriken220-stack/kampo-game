@@ -51,12 +51,14 @@ table.cmp td:first-child{text-align:left;font-weight:bold}
 table.cmp td.diff{background:#fbe3c5;color:#8a4b00;font-weight:bold}
 table.cmp td.na{color:#b3a284;text-align:center}
 .cmpwrap{overflow-x:auto}
+.evbadge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:bold;color:#fff;margin-left:6px;vertical-align:2px}
+.evbadge.A{background:#7a9a3d}.evbadge.B{background:#b08a2e}.evbadge.C{background:#8a7355}
 </style></head><body>
 <h1>漢方148処方</h1>
 <p class="sub">キャラ一覧／情報カード一覧・タップで効能効果と構成生薬・配合量を表示</p>
 <p class="sub"><a href="shoyaku.html">生薬カード129種（原形・刻み）はこちら</a></p>
 <p class="note">ツムラ129処方＋他社にしかない19処方＝医療用漢方全148処方です。構成生薬・配合量は各社製品の電子添文の組成です（配合量はPMDA電子添文2026-12-20取得分）。
-同名処方でもメーカーで配合・量が異なる場合があります。キャラ画像は生成イラストです。</p>
+同名処方でもメーカーで配合・量が異なる場合があります。キャラ画像は生成イラストです。<br>エビデンス表示（A／B／C）は確認できた処方のみ（未表示＝未確認。効果がないという意味ではありません）。医療用漢方148処方は原則保険適用です。</p>
 <div class="toolbar">
 <button class="btn on" id="tab-chara" aria-pressed="true">キャラ一覧</button><button class="btn" id="tab-info" aria-pressed="false">情報カード一覧</button>
 <input id="q" placeholder="処方名・読み・構成生薬名で検索（例：かっこん／甘草）">
@@ -68,18 +70,20 @@ table.cmp td.na{color:#b3a284;text-align:center}
 <h3>効能又は効果</h3><p id="de"></p>
 <h3>構成生薬と配合量</h3><div class="chips" id="dc"></div>
 <p class="basis" id="db"></p>
+<h3>エビデンス</h3><div id="dev"></div>
 <h3>メーカー別比較（配合量）</h3><div class="cmpwrap" id="dcmp"></div>
 <p class="basis">色付き＝基準メーカーと違う配合量／構成。未取得＝そのメーカーの配合量をまだ取得していません（推測では埋めていません）。</p>
 <p class="basis">生薬名タップで生薬カードへ移動します。</p>
 <p><a class="dl" id="ddl" href="#">キャラ画像をダウンロード</a></p>
 <p class="basis">出典：<a id="dsrc" href="#" target="_blank" rel="noopener">出典（電子添文等）</a></p>
 <button class="btn close" id="dclose">閉じる</button></dialog>
-<script src="chara-data1.js?v=20261220e"></script>
-<script src="chara-data2.js?v=20261220e"></script>
-<script src="chara-data3.js?v=20261220e"></script>
-<script src="chara-data4.js?v=20261220e"></script>
-<script src="chara-data5.js?v=20261220e"></script>
-<script src="chara-data6.js?v=20261220e"></script>
+<script src="chara-data1.js?v=20261220h"></script>
+<script src="chara-data2.js?v=20261220h"></script>
+<script src="chara-data3.js?v=20261220h"></script>
+<script src="chara-data4.js?v=20261220h"></script>
+<script src="chara-data5.js?v=20261220h"></script>
+<script src="chara-data6.js?v=20261220h"></script>
+<script src="evidence-data.js?v=20261220h"></script>
 <script>
 function makeZip(entries, zipName){
  const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
@@ -150,6 +154,8 @@ FORMULAS.forEach(f=>{
  const h=el('h2',null,f.n);
  h.appendChild(el('span','badge',badgeOf(f)));
  h.appendChild(el('span','reading',' '+f.r));
+ const evd=(window.EVIDENCE&&window.EVIDENCE.items[f.n]);
+ if(evd)h.appendChild(el('span','evbadge '+evd.level,'エビデンス'+evd.level));
  card.appendChild(h);
  card.appendChild(el('p','eff',f.e||'（効能効果は未収載）'));
  const chips=el('div','chips');
@@ -232,6 +238,21 @@ function openDlg(f){
   tbl.appendChild(tr);
  });
  cmp.appendChild(tbl);
+ const dev=document.getElementById('dev');dev.textContent='';
+ const evd2=(window.EVIDENCE&&window.EVIDENCE.items[f.n]);
+ if(evd2){
+  dev.appendChild(el('p',null,'レベル'+evd2.level+'（A=ガイドライン推奨＋メタ解析／B=RCTありだが限界あり／C=症例集積・基礎中心）'));
+  if(evd2.guideline)dev.appendChild(el('p',null,'ガイドライン：'+evd2.guideline));
+  dev.appendChild(el('p',null,evd2.summary));
+  (evd2.refs||[]).forEach(r=>{
+   const rp=el('p','basis');
+   const a=el('a',null,r.label+(r.pmid?('（PMID '+r.pmid+'）'):''));
+   a.href=r.url;a.target='_blank';a.rel='noopener';rp.appendChild(a);
+   dev.appendChild(rp);
+  });
+ }else{
+  dev.appendChild(el('p',null,'未確認（今回の調査で一次情報を確認できた範囲に含まれていません。エビデンスがないという意味ではありません）'));
+ }
  const src=document.getElementById('dsrc');
  src.href=f.s;
  fillDlgImg();
