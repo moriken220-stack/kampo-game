@@ -1,30 +1,77 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生薬カード116種</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生薬カード119種（原形・刻み）</title><style>
 body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
-h1{text-align:center;font-size:22px} .sub{text-align:center;color:#8a7355;font-size:13px}
-input{display:block;margin:14px auto;padding:10px 14px;width:min(420px,90%);border:1px solid #d8c9a8;border-radius:24px;font-size:16px}
+h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.sub{text-align:center;color:#8a7355;font-size:13px;margin:4px 0}
+.sub a,.note a{color:#9a6b2f}
+.toolbar{position:sticky;top:0;background:#faf6ec;padding:10px 0 6px;z-index:5;text-align:center}
+input{display:block;margin:10px auto;padding:10px 14px;width:min(420px,90%);border:1px solid #d8c9a8;border-radius:24px;font-size:16px;box-sizing:border-box}
+.btn{padding:9px 22px;border:1px solid #d8c9a8;border-radius:24px;background:#fffdf6;color:#4a3520;font-size:15px;cursor:pointer;margin:0 4px}
+.btn.on{background:#9a6b2f;color:#fff;border-color:#9a6b2f}
+.btn:disabled{opacity:.55;cursor:wait}
+.count{text-align:center;color:#8a7355;font-size:13px;margin:6px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1100px;margin:auto}
-figure{margin:0;background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:8px;text-align:center}
-img{width:100%;border-radius:10px;cursor:pointer} figcaption{font-weight:bold;margin:6px 0 2px}
-a{font-size:12px;color:#9a6b2f} dialog{border:none;border-radius:16px;padding:10px;max-width:92vw} dialog img{max-width:88vw;max-height:80vh}
-</style></head><body><h1>生薬カード116種</h1><p class="sub">タップで拡大・ダウンロードできます</p>
-<input id="q" placeholder="生薬名で検索（例：甘草）">
-<div class="grid" id="g"></div><dialog id="d"><img id="di"><p id="dn" style="text-align:center;font-weight:bold"></p></dialog><script src="shoyaku-data1.js"></script><script src="shoyaku-data2.js"></script><script src="shoyaku-data3.js"></script><script src="shoyaku-data4.js"></script><script src="shoyaku-data5.js"></script><script src="shoyaku-data6.js"></script><script src="shoyaku-data7.js"></script><script src="shoyaku-data8.js"></script><script>
-const g=document.getElementById('g');
-window.CARDS.forEach(([n,b])=>{const f=document.createElement('figure');f.innerHTML=`<img src="data:image/jpeg;base64,${b}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption><a href="data:image/jpeg;base64,${b}" download="${n}.jpg">ダウンロード</a>`;g.appendChild(f);});
-const q=document.getElementById('q');q.oninput=()=>document.querySelectorAll('figure').forEach(f=>f.style.display=f.textContent.includes(q.value)?'':'none');
-const d=document.getElementById('d');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{document.getElementById('di').src=i.src;document.getElementById('dn').textContent=i.alt;d.showModal();});d.onclick=()=>d.close();
-</script></body></html><script>
-// 全116種をzipでダウンロード（読み込み済み画像から生成）
-(function(){
-const btn=document.createElement('button');btn.textContent='全部ダウンロード（zip）';
-btn.style.cssText='display:block;margin:0 auto 14px;padding:10px 22px;border:1px solid #d8c9a8;border-radius:24px;background:#fffdf6;color:#4a3520;font-size:15px;cursor:pointer';
-document.querySelector('.grid').before(btn);
-const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
-const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
-btn.onclick=()=>{
+figure{margin:0;background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+figure.hl{outline:3px solid #9a6b2f}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3ead2;display:block}
+figcaption{font-weight:bold;margin:6px 0 2px}
+.part{font-size:12px;color:#8a7355}
+.dl{font-size:12px;color:#9a6b2f;display:inline-block;margin-top:4px}
+.noimg{width:100%;aspect-ratio:1;border:2px dashed #d8c9a8;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a08b66;background:#fbf7ea;box-sizing:border-box;padding:8px}
+.noimg b{font-size:15px}.noimg span{font-size:12px;margin-top:6px;line-height:1.5}
+dialog{border:none;border-radius:16px;padding:16px;max-width:min(560px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fffdf6;color:#4a3520}
+dialog::backdrop{background:rgba(60,45,25,.45)}
+dialog img{width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:#f3ead2}
+dialog h2{margin:10px 0 2px;font-size:21px}
+dialog .meta{color:#8a7355;font-size:13px;margin:0 0 8px}
+dialog h3{margin:14px 0 6px;font-size:15px}
+dialog p{font-size:14px;line-height:1.7;margin:6px 0}
+.basis{font-size:12px;color:#8a7355}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #e0d0a8;background:#faf3df;border-radius:16px;padding:4px 10px;font-size:13px;color:#4a3520;text-decoration:none}
+a.chip:hover{background:#f1e4c2}
+.chip small{color:#9a6b2f;font-weight:bold}
+.close{display:block;margin:16px auto 2px}
+.note{max-width:900px;margin:10px auto;background:#fff6dd;border:1px solid #e5d9bd;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7}
+.badge{display:inline-block;background:#9a6b2f;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:bold;vertical-align:2px;margin-left:6px}
+.reading{color:#8a7355;font-size:13px}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-width:1100px;margin:auto}
+.info{background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:14px;cursor:pointer}
+.info h2{margin:0 0 4px;font-size:19px}
+.info .eff{font-size:13px;line-height:1.65;color:#5d4630;margin:6px 0 10px}
+.hidden{display:none!important}
+</style></head><body>
+<h1>生薬カード119種</h1>
+<p class="sub">ツムラ医療用漢方129処方の原料生薬119種（画像116種＋画像未作成3種）<br>
+原形／刻みを切り替えて表示・タップで拡大・ダウンロードできます</p>
+<p class="sub"><a href="kampo.html">漢方129処方（キャラ＆情報カード）はこちら</a></p>
+<div class="toolbar">
+<button class="btn on" id="btn-genkei" aria-pressed="true">原形</button><button class="btn" id="btn-kizami" aria-pressed="false">刻み</button>
+<input id="q" placeholder="生薬名・部位で検索（例：甘草）">
+<button class="btn" id="zip">全部ダウンロード（原形116種・zip）</button>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="g"></div>
+<p class="note">蒺藜子（当帰飲子）・ゴマ油・豚脂（紫雲膏）の3種は画像未作成です。
+イラストは生成画像のため、実物の鑑別には使えません。</p>
+<dialog id="d"><img id="di" alt=""><h2 id="dn"></h2><p class="meta" id="dp"></p>
+<p><a class="dl" id="ddl" href="#">この画像をダウンロード</a></p>
+<button class="btn close" id="dclose">閉じる</button></dialog>
+<script src="shoyaku-data1.js"></script>
+<script src="shoyaku-data2.js"></script>
+<script src="shoyaku-data3.js"></script>
+<script src="shoyaku-data4.js"></script>
+<script src="shoyaku-data5.js"></script>
+<script src="shoyaku-data6.js"></script>
+<script src="shoyaku-data7.js"></script>
+<script src="shoyaku-data8.js"></script>
+<script>
+function makeZip(entries, zipName){
+ const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}
+ const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
  const enc=new TextEncoder();let offset=0;const parts=[],central=[];
- for(const [name,b64] of window.CARDS){
+ for(const [name,b64] of entries){
   const bin=atob(b64),data=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
   const fname=enc.encode(name+'.jpg'),crc=crc32(data);
@@ -42,10 +89,120 @@ btn.onclick=()=>{
  }
  const cenSize=central.reduce((s,p)=>s+p.length,0);
  const end=new DataView(new ArrayBuffer(22));
- end.setUint32(0,0x06054b50,true);end.setUint16(8,window.CARDS.length,true);end.setUint16(10,window.CARDS.length,true);
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
  const blob=new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='生薬カード116種.zip';a.click();
-};
-})();
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=zipName;a.click();
+}
+function loadScripts(files){
+ return files.reduce((p,f)=>p.then(()=>new Promise((res,rej)=>{
+  const s=document.createElement('script');s.src=f;s.onload=res;s.onerror=rej;
+  document.head.appendChild(s);
+ })),Promise.resolve());
+}
+
+const CRUDE=[{"n": "阿膠", "p": "動物（ロバ皮ゼラチン）", "m": false, "u": []}, {"n": "威霊仙", "p": "根・根茎", "m": false, "u": []}, {"n": "茵蔯蒿", "p": "全草（幼苗）", "m": false, "u": []}, {"n": "茴香", "p": "果実", "m": false, "u": []}, {"n": "延胡索", "p": "塊茎", "m": false, "u": []}, {"n": "黄耆", "p": "根", "m": false, "u": []}, {"n": "黄芩", "p": "根", "m": false, "u": []}, {"n": "黄柏", "p": "樹皮", "m": false, "u": []}, {"n": "黄連", "p": "根茎", "m": false, "u": []}, {"n": "遠志", "p": "根", "m": false, "u": []}, {"n": "艾葉", "p": "葉", "m": false, "u": []}, {"n": "何首烏", "p": "塊根", "m": false, "u": []}, {"n": "葛根", "p": "根", "m": false, "u": []}, {"n": "滑石", "p": "鉱物", "m": false, "u": []}, {"n": "瓜呂根", "p": "根", "m": false, "u": []}, {"n": "瓜呂仁", "p": "種子", "m": false, "u": []}, {"n": "乾姜", "p": "根茎", "m": false, "u": []}, {"n": "甘草", "p": "根・根茎", "m": false, "u": []}, {"n": "桔梗", "p": "根", "m": false, "u": []}, {"n": "菊花", "p": "花（頭花）", "m": false, "u": []}, {"n": "枳実", "p": "未熟果実", "m": false, "u": []}, {"n": "羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "杏仁", "p": "種子", "m": false, "u": []}, {"n": "苦参", "p": "根", "m": false, "u": []}, {"n": "荊芥", "p": "全草・花穂", "m": false, "u": []}, {"n": "桂皮", "p": "樹皮", "m": false, "u": []}, {"n": "膠飴", "p": "加工品（飴）", "m": false, "u": []}, {"n": "紅花", "p": "花（管状花）", "m": false, "u": []}, {"n": "香附子", "p": "根茎", "m": false, "u": []}, {"n": "粳米", "p": "種子（米）", "m": false, "u": []}, {"n": "厚朴", "p": "樹皮", "m": false, "u": []}, {"n": "呉茱萸", "p": "果実", "m": false, "u": []}, {"n": "牛膝", "p": "根", "m": false, "u": []}, {"n": "牛蒡子", "p": "果実", "m": false, "u": []}, {"n": "五味子", "p": "果実", "m": false, "u": []}, {"n": "柴胡", "p": "根", "m": false, "u": []}, {"n": "細辛", "p": "根・根茎", "m": false, "u": []}, {"n": "山査子", "p": "果実", "m": false, "u": []}, {"n": "山茱萸", "p": "果肉", "m": false, "u": []}, {"n": "山薬", "p": "根茎", "m": false, "u": []}, {"n": "縮砂", "p": "果実・種子", "m": false, "u": []}, {"n": "紫根", "p": "根", "m": false, "u": []}, {"n": "芍薬", "p": "根", "m": false, "u": []}, {"n": "車前子", "p": "種子", "m": false, "u": []}, {"n": "生姜", "p": "根茎", "m": false, "u": []}, {"n": "小麦", "p": "種子", "m": false, "u": []}, {"n": "升麻", "p": "根茎", "m": false, "u": []}, {"n": "辛夷", "p": "花蕾", "m": false, "u": []}, {"n": "石膏", "p": "鉱物", "m": false, "u": []}, {"n": "川芎", "p": "根茎", "m": false, "u": []}, {"n": "前胡", "p": "根", "m": false, "u": []}, {"n": "川骨", "p": "根茎", "m": false, "u": []}, {"n": "蝉退", "p": "動物（セミ抜け殻）", "m": false, "u": []}, {"n": "蒼朮", "p": "根茎", "m": false, "u": []}, {"n": "桑白皮", "p": "根皮", "m": false, "u": []}, {"n": "蘇木", "p": "心材（木部）", "m": false, "u": []}, {"n": "大黄", "p": "根茎", "m": false, "u": []}, {"n": "大棗", "p": "果実", "m": false, "u": []}, {"n": "沢瀉", "p": "塊茎", "m": false, "u": []}, {"n": "竹筎", "p": "茎の中間層", "m": false, "u": []}, {"n": "知母", "p": "根茎", "m": false, "u": []}, {"n": "茶葉", "p": "葉", "m": false, "u": []}, {"n": "釣藤鈎", "p": "枝（鈎）", "m": false, "u": []}, {"n": "猪苓", "p": "菌核", "m": false, "u": []}, {"n": "陳皮", "p": "果皮", "m": false, "u": []}, {"n": "天南星", "p": "塊茎", "m": false, "u": []}, {"n": "天麻", "p": "塊茎", "m": false, "u": []}, {"n": "天門冬", "p": "塊根", "m": false, "u": []}, {"n": "当帰", "p": "根", "m": false, "u": []}, {"n": "桃仁", "p": "種子", "m": false, "u": []}, {"n": "杜仲", "p": "樹皮", "m": false, "u": []}, {"n": "人参", "p": "根", "m": false, "u": []}, {"n": "忍冬", "p": "茎葉（蔓）", "m": false, "u": []}, {"n": "薄荷", "p": "全草", "m": false, "u": []}, {"n": "貝母", "p": "鱗茎", "m": false, "u": []}, {"n": "麦芽", "p": "発芽種子", "m": false, "u": []}, {"n": "麦門冬", "p": "塊根", "m": false, "u": []}, {"n": "半夏", "p": "塊茎", "m": false, "u": []}, {"n": "百合", "p": "鱗茎", "m": false, "u": []}, {"n": "白朮", "p": "根茎", "m": false, "u": []}, {"n": "白芷", "p": "根", "m": false, "u": []}, {"n": "枇杷葉", "p": "葉", "m": false, "u": []}, {"n": "檳榔子", "p": "種子", "m": false, "u": []}, {"n": "茯苓", "p": "菌核", "m": false, "u": []}, {"n": "防已", "p": "根", "m": false, "u": []}, {"n": "芒硝", "p": "鉱物（硫酸ナトリウム）", "m": false, "u": []}, {"n": "防風", "p": "根", "m": false, "u": []}, {"n": "樸そく", "p": "樹皮", "m": false, "u": []}, {"n": "牡丹皮", "p": "根皮", "m": false, "u": []}, {"n": "牡蠣", "p": "動物（貝殻）", "m": false, "u": []}, {"n": "麻黄", "p": "草質茎", "m": false, "u": []}, {"n": "麻子仁", "p": "果実", "m": false, "u": []}, {"n": "木通", "p": "茎（蔓）", "m": false, "u": []}, {"n": "木香", "p": "根", "m": false, "u": []}, {"n": "薏苡仁", "p": "種子", "m": false, "u": []}, {"n": "竜眼肉", "p": "果肉", "m": false, "u": []}, {"n": "竜骨", "p": "化石", "m": false, "u": []}, {"n": "良姜", "p": "根茎", "m": false, "u": []}, {"n": "連翹", "p": "果実", "m": false, "u": []}, {"n": "蓮肉", "p": "種子", "m": false, "u": []}, {"n": "胡麻", "p": "種子", "m": false, "u": []}, {"n": "晒蜜蝋", "p": "動物（蜜蝋）", "m": false, "u": []}, {"n": "山椒", "p": "果皮", "m": false, "u": []}, {"n": "地骨皮", "p": "根皮", "m": false, "u": []}, {"n": "炙甘草", "p": "根（蜜炙）", "m": false, "u": []}, {"n": "蘇葉", "p": "葉", "m": false, "u": []}, {"n": "丁子", "p": "花蕾", "m": false, "u": []}, {"n": "冬瓜子", "p": "種子", "m": false, "u": []}, {"n": "独活", "p": "根", "m": false, "u": []}, {"n": "浜防風", "p": "根", "m": false, "u": []}, {"n": "竜胆", "p": "根・根茎", "m": false, "u": []}, {"n": "和羌活", "p": "根茎・根", "m": false, "u": []}, {"n": "地黄", "p": "根", "m": false, "u": []}, {"n": "附子末", "p": "根（加工）・粉末", "m": false, "u": []}, {"n": "山梔子", "p": "果実", "m": false, "u": []}, {"n": "酸棗仁", "p": "種子", "m": false, "u": []}, {"n": "蒺藜子", "p": "果実", "m": true, "u": ["当帰飲子"]}, {"n": "ゴマ油", "p": "加工品（油）", "m": true, "u": ["紫雲膏"]}, {"n": "豚脂", "p": "動物（脂肪）", "m": true, "u": ["紫雲膏"]}];
+const KIZAMI_FILES=["kizami-data1.js", "kizami-data2.js", "kizami-data3.js", "kizami-data4.js", "kizami-data5.js", "kizami-data6.js"];
+const GENKEI={};(window.CARDS||[]).forEach(([n,b])=>GENKEI[n]=b);
+let KIZAMI=null,mode='genkei';
+const grid=document.getElementById('g'),q=document.getElementById('q'),
+ count=document.getElementById('count'),dlg=document.getElementById('d');
+const cards=[];
+function b64of(name){return mode==='genkei'?GENKEI[name]:(KIZAMI?KIZAMI[name]:null);}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen='1';fill(e.target);io.unobserve(e.target);}});
+},{rootMargin:'400px'}):null;
+function fill(img){
+ const b=b64of(img.dataset.name);
+ if(b)img.src='data:image/jpeg;base64,'+b;
+}
+CRUDE.forEach(c=>{
+ const fig=document.createElement('figure');fig.dataset.name=c.n;
+ let img=null,dl=null;
+ if(c.m){
+  const ph=document.createElement('div');ph.className='noimg';
+  const b=document.createElement('b');b.textContent='画像未作成';
+  const sp=document.createElement('span');
+  sp.textContent='使用処方：'+(c.u.join('、')||'—');
+  ph.appendChild(b);ph.appendChild(sp);fig.appendChild(ph);
+ }else{
+  img=document.createElement('img');img.alt=c.n;img.dataset.name=c.n;img.loading='lazy';
+  fig.appendChild(img);
+  if(io)io.observe(img);else{img.dataset.seen='1';fill(img);}
+ }
+ const cap=document.createElement('figcaption');cap.textContent=c.n;fig.appendChild(cap);
+ const part=document.createElement('div');part.className='part';part.textContent=c.p;fig.appendChild(part);
+ if(!c.m){
+  dl=document.createElement('a');dl.className='dl';dl.textContent='ダウンロード';
+  dl.download=c.n+'.jpg';
+  dl.addEventListener('click',ev=>{ev.stopPropagation();
+   const b=b64of(c.n);if(b)dl.href='data:image/jpeg;base64,'+b;});
+  fig.appendChild(dl);
+  fig.addEventListener('click',()=>openDlg(c));
+ }
+ grid.appendChild(fig);
+ cards.push({c:c,fig:fig,img:img});
+});
+function applyFilter(){
+ const v=q.value.trim();let shown=0;
+ cards.forEach(({c,fig})=>{
+  const hit=!v||c.n.includes(v)||c.p.includes(v);
+  fig.style.display=hit?'':'none';if(hit)shown++;
+ });
+ count.textContent=shown+'種を表示中（全'+CRUDE.length+'種・画像116種＋画像未作成3種）';
+}
+q.addEventListener('input',applyFilter);applyFilter();
+function openDlg(c){
+ const b=b64of(c.n);if(!b)return;
+ document.getElementById('di').src='data:image/jpeg;base64,'+b;
+ document.getElementById('dn').textContent=c.n;
+ document.getElementById('dp').textContent=c.p+'／'+(mode==='genkei'?'原形':'刻み');
+ const dl=document.getElementById('ddl');
+ dl.href='data:image/jpeg;base64,'+b;
+ dl.download=c.n+(mode==='genkei'?'_原形':'_刻み')+'.jpg';
+ dlg.showModal();
+}
+document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+const btnG=document.getElementById('btn-genkei'),btnK=document.getElementById('btn-kizami'),
+ zipBtn=document.getElementById('zip');
+function setMode(m){
+ mode=m;
+ btnG.classList.toggle('on',m==='genkei');btnK.classList.toggle('on',m==='kizami');
+ btnG.setAttribute('aria-pressed',m==='genkei');btnK.setAttribute('aria-pressed',m==='kizami');
+ zipBtn.textContent=m==='genkei'?'全部ダウンロード（原形116種・zip）':'全部ダウンロード（刻み116種・zip）';
+ cards.forEach(({img})=>{if(img&&img.dataset.seen)fill(img);});
+}
+function ensureKizami(){
+ if(KIZAMI)return Promise.resolve();
+ return loadScripts(KIZAMI_FILES).then(()=>{
+  KIZAMI={};(window.KIZAMI||[]).forEach(([n,b])=>KIZAMI[n]=b);
+ });
+}
+btnG.addEventListener('click',()=>setMode('genkei'));
+btnK.addEventListener('click',()=>{
+ if(KIZAMI){setMode('kizami');return;}
+ btnK.disabled=true;btnK.textContent='刻み読み込み中…';
+ ensureKizami().then(()=>{btnK.disabled=false;btnK.textContent='刻み';setMode('kizami');})
+  .catch(()=>{btnK.disabled=false;btnK.textContent='刻み（読み込み失敗）';});
+});
+zipBtn.addEventListener('click',()=>{
+ if(mode==='genkei'){makeZip(window.CARDS,'生薬カード116種.zip');return;}
+ zipBtn.disabled=true;
+ ensureKizami().then(()=>{zipBtn.disabled=false;
+  makeZip(window.KIZAMI,'生薬カード116種_刻み.zip');})
+  .catch(()=>{zipBtn.disabled=false;});
+});
+function applyHash(){
+ let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+ if(!h)return;
+ const hit=cards.find(({c})=>c.n===h);
+ if(!hit)return;
+ q.value=h;applyFilter();
+ cards.forEach(({fig})=>fig.classList.remove('hl'));
+ hit.fig.classList.add('hl');
+ if(hit.fig.scrollIntoView)hit.fig.scrollIntoView({block:'center'});
+}
+window.addEventListener('hashchange',applyHash);applyHash();
 </script>
+</body></html>
