@@ -50,7 +50,7 @@ ul.ploc{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.8}
 <p class="sub">12経絡の循環とは別に、体の正中を走る2脈。保有データに経穴があったため追加</p>
 <div class="grid" id="grid2"></div>
 <p class="note">経絡図は、Acu361（WHO標準361経穴を鍼灸師7人の合意で人体モデル上に座標化したオープンデータ、CC BY-SA 4.0）の座標から生成した1経絡ずつの正面・背面図です。左が正面、右が背面で、対象の経絡だけ色濃く描き、他経絡は薄線、点は経穴です。線は体表循行のみで、体内循行・支脈は含みません。人体の輪郭は経線点群からの近似です。研究・教育用で、臨床の取穴基準の代替ではありません。出典：Acu361（Zhang, Reese, He &amp; Zhu, Purdue University、DOI 10.5281/zenodo.24448101）／人体モデル Z-Anatomy・BodyParts3D。図は CC BY-SA 4.0 で共有します。
-経穴一覧（名前・読み・WHO表記・順序）は保有スプレッドシートのデータから反映しました。位置と走行の説明は標準的な事実情報をもとに書き下ろしたもので、第三者の説明文・適応の文章は載せていません。各経穴の詳細は<a href="https://www.ou-hari.com/keiraku.html" target="_blank" rel="noopener">経絡とツボ（翁鍼灸治療院）</a>でも確認できます。
+経穴一覧（名前・読み・WHO表記・順序）は保有スプレッドシートのデータから反映しました。位置と走行の説明は標準的な事実情報をもとに書き下ろしたもので、第三者の説明文・適応の文章は載せていません。
 「帰経の生薬」は生薬ライブラリの性味・帰経データから逆引きしたもので、帰経が未確認の生薬（川骨、樸そく、晒蜜蝋、炙甘草、豚脂、ゼラチン、桜皮）は含まれていません。出典は各生薬のポップアップにあります。</p>
 <dialog id="d"><div id="dinfo"></div>
 <div class="dnav"><button class="btn" id="dprev">← 前の経絡</button>
@@ -160,10 +160,6 @@ function openDlg(i){
   ac.appendChild(el('span','chip',pt.id+' '+pt.term+'（'+pt.reading+'）'));
  });
  det.appendChild(ac);dinfo.appendChild(det);
- const srcp=el('p',null);
- const srca=el('a',null,'各経穴の詳細（翁鍼灸治療院）');
- srca.href='https://www.ou-hari.com/keiraku.html';srca.target='_blank';srca.rel='noopener';
- srca.style.color='#9a6b2f';srcp.appendChild(srca);dinfo.appendChild(srcp);
  dinfo.appendChild(el('h3',null,'帰経が「'+it.organ+'」の生薬（'+it.crude.length+'種）'));
  if(it.crude.length){
   const cc=el('div','chips');
