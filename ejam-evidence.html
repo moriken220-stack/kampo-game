@@ -30,22 +30,28 @@ table.peco td{padding:5px 0;line-height:1.65}
 <p class="sub">日本鍼灸エビデンスレポート（EJAM）2020・対照群のある臨床研究31件のAI要約を、疾患分類から逆引き・PECO/PICO形式で表示。経穴チップから<a href="keiraku.html">経絡ページ</a>へ移動できます</p>
 <div class="note">出典：日本鍼灸エビデンスレポート・タスクフォース2020「日本鍼灸エビデンスレポート2020（EJAM 2020）：31件の対照群のある臨床研究」（2022年3月17日、厚生労働省令和3年度「統合医療」に係る情報発信等推進事業）の構造化抄録PDF。各カードの「原文PDF（EJAM 2020）」が一次情報です（eJIMサイトはメンテナンス中の場合があります）。
 P／I／C／Oとまとめは構造化抄録をもとにしたAI要約で、否定的・有意でない結果もそのまま明記しています。要約だけで判断せず、原文を確認してください。
-国内の鍼灸臨床研究は小規模・単一施設・主観的評価項目のものが多く、効果を保証するものではありません。</div>
+国内の鍼灸臨床研究は小規模・単一施設・主観的評価項目のものが多く、効果を保証するものではありません。
+研究デザインの絞り込みは、構造化抄録の表記をもとにした分類で、エビデンスレベルの判定ではありません。各カードには元の表記をそのまま残しています。</div>
 <div class="toolbar">
 <select id="cat" aria-label="疾患分類で絞り込み"></select>
+<select id="design" aria-label="研究デザインで絞り込み"></select>
 <input id="q" type="search" placeholder="疾患・経穴・キーワードで検索（例：三陰交）">
 </div>
 <p class="count" id="count"></p>
 <div class="list" id="list"></div>
-<script src="ejam-evidence-data.js?v=20261221a"></script>
+<script src="ejam-evidence-data.js?v=20261221c"></script>
 <script>
 const D=window.EJAM_EVIDENCE, items=D.items;
-const sel=document.getElementById('cat'), q=document.getElementById('q');
+const sel=document.getElementById('cat'), dsel=document.getElementById('design'), q=document.getElementById('q');
 const listEl=document.getElementById('list'), countEl=document.getElementById('count');
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 const optAll=el('option',null,'すべての疾患分類（'+items.length+'件）');optAll.value='';sel.appendChild(optAll);
 Object.entries(D.byCat).forEach(([name,idx])=>{
  const o=el('option',null,name+'（'+idx.length+'件）');o.value=name;sel.appendChild(o);
+});
+const optAllD=el('option',null,'すべての研究デザイン（'+items.length+'件）');optAllD.value='';dsel.appendChild(optAllD);
+Object.entries(D.byDesign).forEach(([name,idx])=>{
+ const o=el('option',null,name+'（'+idx.length+'件）');o.value=name;dsel.appendChild(o);
 });
 function card(it){
  const c=el('article','card');
@@ -68,9 +74,10 @@ function card(it){
  return c;
 }
 function apply(){
- const f=sel.value, kw=q.value.trim().toLowerCase();
+ const f=sel.value, df=dsel.value, kw=q.value.trim().toLowerCase();
  const filtered=items.filter(it=>{
   if(f&&it.cat!==f)return false;
+  if(df&&it.designGroup!==df)return false;
   if(kw){const hay=(it.title+' '+it.cat+' '+it.icd+' '+it.design+' '+it.ref+' '+it.rq+' '+it.p+' '+it.i+' '+it.c+' '+it.o+' '+it.summary+' '+it.points.map(x=>x.join(' ')).join(' ')).toLowerCase();
    if(!hay.includes(kw))return false;}
   return true;
@@ -83,6 +90,7 @@ function apply(){
  countEl.textContent=filtered.length+'件を表示';
 }
 sel.addEventListener('change',apply);
+dsel.addEventListener('change',apply);
 q.addEventListener('input',apply);
 apply();
 </script>

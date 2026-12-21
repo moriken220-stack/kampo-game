@@ -28,22 +28,23 @@ table.peco td{padding:5px 0;line-height:1.65}
 </style></head><body>
 <h1>漢方エビデンス一覧</h1>
 <nav style="text-align:center;margin:10px 0 4px" aria-label="ライブラリ"><a href="shoyaku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">生薬</a><a href="kampo.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">漢方</a><a href="yakuzen.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">薬膳</a><a href="evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#9a6b2f;color:#fff;border-color:#9a6b2f">エビデンス</a><a href="keiraku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">経絡</a><a href="ejam-evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">鍼灸エビデンス</a></nav>
-
 <p class="sub">日本東洋医学会 EKAT 2019＋Appendix 2020・2021（全544件）のAI要約を、漢方から逆引き・PECO/PICO形式で表示</p>
 <div class="note">出典：<a href="https://www.jsom.or.jp/ebm/ere/" target="_blank" rel="noopener">日本東洋医学会 Evidence Reports of Kampo Treatment（EKAT）</a>の構造化抄録PDF。各カードの「原文PDF（EKAT）」が一次情報です。
 P／I・E／C／Oとまとめは保有データのAI要約で、元データのC列には比較と評価項目が混在しているため「比較・評価項目」と表示しています。要約だけで判断せず、原文を確認してください。
-漢方名の対応付けはタイトル・介入欄への処方名の出現による機械的なもので、処方が特定できない論文は「処方未特定」として残しています。</div>
+漢方名の対応付けはタイトル・介入欄への処方名の出現による機械的なもので、処方が特定できない論文は「処方未特定」として残しています。
+研究デザインの絞り込みは、構造化抄録の「Design」欄の表記をもとにした分類で、エビデンスレベルの判定ではありません。各カードには元の表記をそのまま残しています。EKATは原則としてRCTとメタアナリシスを収集したレポートです。</div>
 <div class="toolbar">
 <select id="formula" aria-label="漢方で絞り込み"></select>
+<select id="design" aria-label="研究デザインで絞り込み"></select>
 <input id="q" type="search" placeholder="疾患・キーワードで検索（例：慢性硬膜下血腫）">
 </div>
 <p class="count" id="count"></p>
 <div class="list" id="list"></div>
 <button class="more" id="more" hidden>もっと見る</button>
-<script src="jsom-evidence-data.js?v=20261221e"></script>
+<script src="jsom-evidence-data.js?v=20261221f"></script>
 <script>
 const D=window.JSOM_EVIDENCE, items=D.items;
-const sel=document.getElementById('formula'), q=document.getElementById('q');
+const sel=document.getElementById('formula'), dsel=document.getElementById('design'), q=document.getElementById('q');
 const listEl=document.getElementById('list'), countEl=document.getElementById('count'), moreBtn=document.getElementById('more');
 const PAGE=60; let shown=0, filtered=[];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -53,10 +54,15 @@ Object.entries(D.byFormula).sort((a,b)=>b[1].length-a[1].length||a[0].localeComp
 });
 const un=items.filter(it=>!it.formulas.length).length;
 if(un){const o=el('option',null,'処方未特定（'+un+'件）');o.value='__none__';sel.appendChild(o);}
+const optAllD=el('option',null,'すべての研究デザイン（'+items.length+'件）');optAllD.value='';dsel.appendChild(optAllD);
+Object.entries(D.byDesign).forEach(([name,idx])=>{
+ const o=el('option',null,name+'（'+idx.length+'件）');o.value=name;dsel.appendChild(o);
+});
 function card(it){
  const c=el('article','card');
  c.appendChild(el('h2',null,it.title||it.titleJa||'（タイトルなし）'));
  if(it.titleJa&&it.title&&it.titleJa!==it.title)c.appendChild(el('p','rq',it.titleJa));
+ if(it.design)c.appendChild(el('p','rq','研究デザイン：'+it.designGroup+'／'+it.design));
  const chips=el('div','chips');
  if(it.formulas.length){it.formulas.forEach(f=>{
    const a=el('a','chip',f);a.href='kampo.html#'+encodeURIComponent(f);a.title='漢方カードで開く';chips.appendChild(a);
@@ -83,11 +89,12 @@ function renderMore(){
  countEl.textContent=filtered.length+'件中 '+shown+'件を表示';
 }
 function apply(){
- const f=sel.value, kw=q.value.trim().toLowerCase();
+ const f=sel.value, df=dsel.value, kw=q.value.trim().toLowerCase();
  filtered=items.filter(it=>{
   if(f==='__none__'&&it.formulas.length)return false;
   if(f&&f!=='__none__'&&!it.formulas.includes(f))return false;
-  if(kw){const hay=(it.title+' '+it.titleJa+' '+it.rq+' '+it.p+' '+it.i+' '+it.c+' '+it.o+' '+it.summary+' '+it.formulas.join(' ')).toLowerCase();
+  if(df&&it.designGroup!==df)return false;
+  if(kw){const hay=(it.title+' '+it.titleJa+' '+it.rq+' '+it.design+' '+it.designGroup+' '+it.p+' '+it.i+' '+it.c+' '+it.o+' '+it.summary+' '+it.formulas.join(' ')).toLowerCase();
    if(!hay.includes(kw))return false;}
   return true;
  });
@@ -99,6 +106,7 @@ moreBtn.addEventListener('click',renderMore);
 sel.addEventListener('change',()=>{apply();
  const h=sel.value&&sel.value!=='__none__'?'#'+encodeURIComponent(sel.value):'';
  history.replaceState(null,'',location.pathname+h);});
+dsel.addEventListener('change',apply);
 q.addEventListener('input',apply);
 function fromHash(){
  let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
