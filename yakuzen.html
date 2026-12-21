@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬膳ライブラリ92種</title><style>
+body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
+h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.sub{text-align:center;color:#8a7355;font-size:13px;margin:4px 0}
+.sub a{color:#9a6b2f}
+.toolbar{position:sticky;top:0;background:#faf6ec;padding:10px 0 6px;z-index:5;text-align:center}
+input{display:block;margin:10px auto;padding:10px 14px;width:min(420px,90%);border:1px solid #d8c9a8;border-radius:24px;font-size:16px;box-sizing:border-box}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px auto;max-width:900px}
+.chip{border:1px solid #d8c9a8;background:#fffdf6;border-radius:16px;padding:5px 12px;font-size:13px;color:#4a3520;cursor:pointer}
+.chip.on{background:#9a6b2f;color:#fff;border-color:#9a6b2f}
+.flabel{font-size:12px;color:#8a7355;align-self:center}
+.count{text-align:center;color:#8a7355;font-size:13px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1100px;margin:auto}
+figure{margin:0;background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3ead2;display:block}
+figcaption{font-weight:bold;margin:6px 0 2px}
+.part{font-size:12px;color:#8a7355;line-height:1.6}
+dialog{border:none;border-radius:16px;padding:16px;max-width:min(520px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fffdf6;color:#4a3520}
+dialog::backdrop{background:rgba(60,45,25,.45)}
+dialog img{width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:#f3ead2}
+dialog h2{margin:10px 0 6px;font-size:21px}
+dialog table{border-collapse:collapse;width:100%;font-size:14px}
+dialog th{text-align:left;color:#8a7355;padding:6px 10px 6px 0;white-space:nowrap;vertical-align:top}
+dialog td{padding:6px 0;line-height:1.6}
+.close{display:block;margin:16px auto 2px;padding:9px 26px;border:1px solid #d8c9a8;border-radius:24px;background:#fffdf6;color:#4a3520;font-size:15px;cursor:pointer}
+.note{max-width:900px;margin:14px auto;background:#fff6dd;border:1px solid #e5d9bd;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7}
+</style></head><body>
+<h1>薬膳ライブラリ92種</h1>
+<p class="sub">食品イラストと、五味・五性・帰経・体質・時期の一覧</p>
+<p class="sub"><a href="shoyaku.html">生薬カード</a>　<a href="kampo.html">漢方カード</a></p>
+<div class="toolbar">
+<input id="q" type="search" placeholder="名前・帰経・体質などで検索">
+<div class="chips" id="gosei"><span class="flabel">五性</span></div>
+<div class="chips" id="gomi"><span class="flabel">五味</span></div>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<div class="note">データは薬膳データ表（名前・五味・五性・帰経・体質・時期）をもとにしています。イラストは生成画像です。体質・時期などは目安としてご覧ください。</div>
+<dialog id="dlg"></dialog>
+<script src="yakuzen-data1.js?v=20261221a"></script>
+<script src="yakuzen-data2.js?v=20261221a"></script>
+<script src="yakuzen-data3.js?v=20261221a"></script>
+<script src="yakuzen-data4.js?v=20261221a"></script>
+<script src="yakuzen-data5.js?v=20261221a"></script>
+<script src="yakuzen-data6.js?v=20261221a"></script>
+<script src="yakuzen-data7.js?v=20261221a"></script>
+<script>
+const DATA=window.YAKUZEN||[];
+const state={gosei:new Set(),gomi:new Set()};
+function chips(id,vals,key){
+  const el=document.getElementById(id);
+  vals.forEach(v=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=v;
+    b.onclick=()=>{state[key].has(v)?state[key].delete(v):state[key].add(v);b.classList.toggle('on');render();};
+    el.appendChild(b);
+  });
+}
+chips('gosei',['寒','涼','平','温','熱'],'gosei');
+chips('gomi',['酸','苦','甘','辛','鹹'],'gomi');
+const grid=document.getElementById('grid'),count=document.getElementById('count'),q=document.getElementById('q'),dlg=document.getElementById('dlg');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+  const kw=q.value.trim();
+  const list=DATA.filter(d=>{
+    if(state.gosei.size&&!state.gosei.has(d.gosei))return false;
+    if(state.gomi.size&&![...state.gomi].some(v=>d.gomi.includes(v)))return false;
+    if(kw&&![d.name,d.gomi,d.gosei,d.kikei,d.taishitsu,d.jiki,d.id].join(' ').includes(kw))return false;
+    return true;
+  });
+  count.textContent=list.length+' / '+DATA.length+'種';
+  grid.innerHTML=list.map(d=>
+    '<figure data-id="'+d.id+'"><img loading="lazy" alt="'+esc(d.name)+'" src="data:image/jpeg;base64,'+d.img+'">'+
+    '<figcaption>'+esc(d.name)+'</figcaption>'+
+    '<div class="part">'+esc(d.gomi)+'・'+esc(d.gosei)+'<br>帰経 '+esc(d.kikei)+'<br>'+esc(d.jiki)+'</div></figure>'
+  ).join('');
+  grid.querySelectorAll('figure').forEach(f=>f.onclick=()=>openDlg(f.dataset.id));
+}
+function openDlg(id){
+  const d=DATA.find(x=>x.id===id);if(!d)return;
+  dlg.innerHTML='<img alt="'+esc(d.name)+'" src="data:image/jpeg;base64,'+d.img+'">'+
+    '<h2>'+esc(d.name)+'</h2><table>'+
+    '<tr><th>五味</th><td>'+esc(d.gomi)+'</td></tr>'+
+    '<tr><th>五性</th><td>'+esc(d.gosei)+'</td></tr>'+
+    '<tr><th>帰経</th><td>'+esc(d.kikei)+'</td></tr>'+
+    '<tr><th>体質</th><td>'+esc(d.taishitsu)+'</td></tr>'+
+    '<tr><th>時期</th><td>'+esc(d.jiki)+'</td></tr>'+
+    '<tr><th>ID</th><td>'+esc(d.id)+'</td></tr></table>'+
+    '<button class="close" onclick="document.getElementById(\'dlg\').close()">閉じる</button>';
+  dlg.showModal();
+}
+q.addEventListener('input',render);
+render();
+</script></body></html>
