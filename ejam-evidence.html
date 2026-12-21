@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鍼灸エビデンス一覧（EJAM 2020・PECO/PICO要約）</title><style>
+body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
+h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.sub{text-align:center;color:#8a7355;font-size:13px;margin:4px 0}
+.sub a{color:#9a6b2f}
+.toolbar{position:sticky;top:0;background:#faf6ec;padding:10px 0 6px;z-index:5;text-align:center}
+input,select{display:inline-block;margin:6px 4px;padding:10px 14px;border:1px solid #d8c9a8;border-radius:24px;font-size:16px;box-sizing:border-box;background:#fffdf6;color:#4a3520;max-width:92vw}
+input{width:min(420px,92vw)}
+.count{text-align:center;color:#8a7355;font-size:13px;margin:6px 0 12px}
+.list{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 4px;line-height:1.5}
+.rq{font-size:12px;color:#8a7355;margin:2px 0 8px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid #e0d0a8;background:#faf3df;border-radius:16px;padding:3px 11px;font-size:13px;color:#4a3520;text-decoration:none}
+a.chip:hover{background:#f1e4c2}
+table.peco{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.peco th{text-align:left;color:#8a7355;padding:5px 10px 5px 0;white-space:nowrap;vertical-align:top;width:7.5em}
+table.peco td{padding:5px 0;line-height:1.65}
+.summary{background:#faf3df;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.7;margin:8px 0}
+.links{font-size:13px;margin:6px 0 0}
+.links a{color:#9a6b2f}
+.note{max-width:900px;margin:14px auto;background:#fff6dd;border:1px solid #e5d9bd;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7}
+.empty{text-align:center;color:#8a7355;padding:30px 0}
+</style></head><body>
+<h1>鍼灸エビデンス一覧</h1>
+<nav style="text-align:center;margin:10px 0 4px" aria-label="ライブラリ"><a href="shoyaku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">生薬</a><a href="kampo.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">漢方</a><a href="yakuzen.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">薬膳</a><a href="evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">エビデンス</a><a href="keiraku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">経絡</a><a href="ejam-evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#9a6b2f;color:#fff;border-color:#9a6b2f">鍼灸エビデンス</a></nav>
+<p class="sub">日本鍼灸エビデンスレポート（EJAM）2020・対照群のある臨床研究31件のAI要約を、疾患分類から逆引き・PECO/PICO形式で表示。経穴チップから<a href="keiraku.html">経絡ページ</a>へ移動できます</p>
+<div class="note">出典：日本鍼灸エビデンスレポート・タスクフォース2020「日本鍼灸エビデンスレポート2020（EJAM 2020）：31件の対照群のある臨床研究」（2022年3月17日、厚生労働省令和3年度「統合医療」に係る情報発信等推進事業）の構造化抄録PDF。各カードの「原文PDF（EJAM 2020）」が一次情報です（eJIMサイトはメンテナンス中の場合があります）。
+P／I／C／Oとまとめは構造化抄録をもとにしたAI要約で、否定的・有意でない結果もそのまま明記しています。要約だけで判断せず、原文を確認してください。
+国内の鍼灸臨床研究は小規模・単一施設・主観的評価項目のものが多く、効果を保証するものではありません。</div>
+<div class="toolbar">
+<select id="cat" aria-label="疾患分類で絞り込み"></select>
+<input id="q" type="search" placeholder="疾患・経穴・キーワードで検索（例：三陰交）">
+</div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+<script src="ejam-evidence-data.js?v=20261221a"></script>
+<script>
+const D=window.EJAM_EVIDENCE, items=D.items;
+const sel=document.getElementById('cat'), q=document.getElementById('q');
+const listEl=document.getElementById('list'), countEl=document.getElementById('count');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+const optAll=el('option',null,'すべての疾患分類（'+items.length+'件）');optAll.value='';sel.appendChild(optAll);
+Object.entries(D.byCat).forEach(([name,idx])=>{
+ const o=el('option',null,name+'（'+idx.length+'件）');o.value=name;sel.appendChild(o);
+});
+function card(it){
+ const c=el('article','card');
+ c.appendChild(el('h2',null,it.title));
+ c.appendChild(el('p','rq',it.cat+'（ICD-10: '+it.icd+'）／'+it.design+'／'+it.ref));
+ const chips=el('div','chips');
+ if(it.points.length){it.points.forEach(([pt,mer])=>{
+   const a=el('a','chip',pt);a.href='keiraku.html#'+encodeURIComponent(mer);a.title=mer+'の経絡を見る';chips.appendChild(a);
+ });}else{chips.appendChild(el('span','chip','経穴の明記なし'));}
+ c.appendChild(chips);
+ const rows=[['P（対象）',it.p],['I（介入）',it.i],['C（比較）',it.c],['O（評価項目）',it.o]].filter(r=>r[1]);
+ const t=el('table','peco');
+ rows.forEach(([k,v])=>{const tr=el('tr');tr.appendChild(el('th',null,k));tr.appendChild(el('td',null,v));t.appendChild(tr);});
+ c.appendChild(t);
+ c.appendChild(el('p','summary','まとめ：'+it.summary));
+ const links=el('p','links');
+ const a=el('a',null,'原文PDF（EJAM 2020）');a.href=it.pdf;a.target='_blank';a.rel='noopener';links.appendChild(a);
+ links.appendChild(document.createTextNode('　RQ: '+it.rq));
+ c.appendChild(links);
+ return c;
+}
+function apply(){
+ const f=sel.value, kw=q.value.trim().toLowerCase();
+ const filtered=items.filter(it=>{
+  if(f&&it.cat!==f)return false;
+  if(kw){const hay=(it.title+' '+it.cat+' '+it.icd+' '+it.design+' '+it.ref+' '+it.rq+' '+it.p+' '+it.i+' '+it.c+' '+it.o+' '+it.summary+' '+it.points.map(x=>x.join(' ')).join(' ')).toLowerCase();
+   if(!hay.includes(kw))return false;}
+  return true;
+ });
+ listEl.textContent='';
+ if(!filtered.length){listEl.appendChild(el('p','empty','該当する論文がありません'));countEl.textContent='0件';return;}
+ const frag=document.createDocumentFragment();
+ filtered.forEach(it=>frag.appendChild(card(it)));
+ listEl.appendChild(frag);
+ countEl.textContent=filtered.length+'件を表示';
+}
+sel.addEventListener('change',apply);
+q.addEventListener('input',apply);
+apply();
+</script>
+</body></html>
