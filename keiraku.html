@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>経絡12経のつながり（流注順）</title><style>
+body{font-family:sans-serif;background:#faf6ec;color:#4a3520;margin:0;padding:16px}
+h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.sub{text-align:center;color:#8a7355;font-size:13px;margin:4px 0;line-height:1.7}
+.note{max-width:900px;margin:10px auto;background:#fff6dd;border:1px solid #e5d9bd;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7}
+.flow{max-width:900px;margin:14px auto;background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:14px 16px;line-height:2.2;text-align:center}
+.flow b{color:#9a6b2f}
+.flow a{color:#4a3520;text-decoration:none;border:1px solid #e0d0a8;background:#faf3df;border-radius:16px;padding:3px 12px;white-space:nowrap}
+.flow a:hover{background:#f1e4c2}
+.flow .arr{color:#9a6b2f;font-weight:bold;margin:0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;max-width:1100px;margin:14px auto}
+.card{background:#fffdf6;border:1px solid #e5d9bd;border-radius:14px;padding:14px;cursor:pointer}
+.card:hover{outline:2px solid #d8c9a8}
+.card .num{display:inline-block;background:#9a6b2f;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;font-weight:bold;margin-right:6px}
+.card h2{display:inline;font-size:18px;margin:0}
+.reading{color:#8a7355;font-size:13px;margin:4px 0}
+.meta{font-size:13px;line-height:1.7;margin:6px 0}
+.next{font-size:13px;color:#9a6b2f;margin:8px 0 0}
+dialog{border:none;border-radius:16px;padding:18px;max-width:min(620px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fffdf6;color:#4a3520}
+dialog::backdrop{background:rgba(60,45,25,.45)}
+dialog h2{margin:0 0 2px;font-size:21px}
+dialog h3{margin:14px 0 6px;font-size:15px}
+dialog p{font-size:14px;line-height:1.7;margin:6px 0}
+table.spec{border-collapse:collapse;font-size:14px;margin:8px 0}
+table.spec th{text-align:left;color:#8a7355;padding:4px 12px 4px 0;white-space:nowrap;vertical-align:top}
+table.spec td{padding:4px 0;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #e0d0a8;background:#faf3df;border-radius:16px;padding:3px 11px;font-size:13px;color:#4a3520;text-decoration:none}
+a.chip:hover{background:#f1e4c2}
+.btn{padding:9px 22px;border:1px solid #d8c9a8;border-radius:24px;background:#fffdf6;color:#4a3520;font-size:15px;cursor:pointer;margin:0 4px}
+.dnav{text-align:center;margin:16px 0 2px}
+</style></head><body>
+<h1>経絡12経のつながり</h1>
+<nav style="text-align:center;margin:10px 0 4px" aria-label="ライブラリ"><a href="shoyaku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">生薬</a><a href="kampo.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">漢方</a><a href="yakuzen.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">薬膳</a><a href="evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">エビデンス</a><a href="keiraku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#9a6b2f;color:#fff;border-color:#9a6b2f">経絡</a></nav>
+<p class="sub">肺経から始まって12経絡を一巡し、また肺経へ戻る流注の順番<br>
+カードをタップすると詳細（読み方・流注・主な経穴・帰経の生薬）が開きます</p>
+<div class="flow" id="flow" aria-label="流注の順番"></div>
+<div class="grid" id="grid"></div>
+<p class="note">経絡図（絵）はまだ載せていません。走行を正確に描く図は今後の課題で、このページは「つながりの順番」と基礎情報だけを扱います。
+主な経穴は代表例で、全経穴の一覧ではありません。
+「帰経の生薬」は生薬ライブラリの性味・帰経データから逆引きしたもので、帰経が未確認の生薬（川骨、樸そく、晒蜜蝋、炙甘草、豚脂、ゼラチン、桜皮）は含まれていません。出典は各生薬のポップアップにあります。</p>
+<dialog id="d"><div id="dinfo"></div>
+<div class="dnav"><button class="btn" id="dprev">← 前の経絡</button>
+<button class="btn" id="dclose">閉じる</button>
+<button class="btn" id="dnext">次の経絡 →</button></div></dialog>
+<script>
+const ITEMS=[{"n": 1, "name": "手太陰肺経", "reading": "てのたいいんはいけい", "organ": "肺", "yinyang": "陰", "handfoot": "手", "zangfu": "臓（肺）", "direction": "胸 → 手", "start": "中府（胸）", "end": "少商（手の親指）", "points": ["中府", "尺沢", "列缺", "太淵", "魚際", "少商"], "pair": "手陽明大腸経", "next": "手陽明大腸経", "crude": ["阿膠", "黄耆", "黄芩", "瓜呂根", "瓜呂仁", "乾姜", "甘草", "桔梗", "菊花", "杏仁", "荊芥", "膠飴", "厚朴", "牛蒡子", "五味子", "細辛", "山薬", "車前子", "生姜", "升麻", "辛夷", "石膏", "前胡", "蝉退", "桑白皮", "竹筎", "知母", "茶葉", "陳皮", "天南星", "天門冬", "桃仁", "人参", "忍冬", "薄荷", "貝母", "麦門冬", "半夏", "百合", "白芷", "枇杷葉", "麻黄", "薏苡仁", "連翹", "地骨皮", "蘇葉", "冬瓜子", "浜防風", "山梔子", "烏薬", "橘皮", "桂枝", "枳殻"]}, {"n": 2, "name": "手陽明大腸経", "reading": "てのようめいだいちょうけい", "organ": "大腸", "yinyang": "陽", "handfoot": "手", "zangfu": "腑（大腸）", "direction": "手 → 頭", "start": "商陽（人差し指）", "end": "迎香（鼻のわき）", "points": ["商陽", "合谷", "曲池", "肩髃", "迎香"], "pair": "手太陰肺経", "next": "足陽明胃経", "crude": ["黄芩", "黄柏", "黄連", "瓜呂仁", "枳実", "杏仁", "苦参", "厚朴", "牛蒡子", "大黄", "桃仁", "檳榔子", "芒硝", "麻子仁", "木香", "ゴマ油", "枳殻"]}, {"n": 3, "name": "足陽明胃経", "reading": "あしのようめいいけい", "organ": "胃", "yinyang": "陽", "handfoot": "足", "zangfu": "腑（胃）", "direction": "頭 → 足", "start": "承泣（目の下）", "end": "厲兌（足の第2趾）", "points": ["承泣", "四白", "地倉", "足三里", "豊隆", "内庭", "厲兌"], "pair": "足太陰脾経", "next": "足太陰脾経", "crude": ["茵蔯蒿", "茴香", "黄芩", "黄連", "葛根", "滑石", "瓜呂根", "瓜呂仁", "乾姜", "桔梗", "枳実", "膠飴", "粳米", "厚朴", "呉茱萸", "牛蒡子", "山査子", "縮砂", "生姜", "升麻", "辛夷", "石膏", "蒼朮", "大黄", "大棗", "竹筎", "知母", "茶葉", "忍冬", "麦芽", "麦門冬", "半夏", "白朮", "白芷", "枇杷葉", "檳榔子", "芒硝", "麻子仁", "木香", "薏苡仁", "良姜", "山椒", "蘇葉", "丁子", "浜防風", "竜胆", "山梔子", "橘皮", "枳殻", "神麹"]}, {"n": 4, "name": "足太陰脾経", "reading": "あしのたいいんひけい", "organ": "脾", "yinyang": "陰", "handfoot": "足", "zangfu": "臓（脾）", "direction": "足 → 胸", "start": "隠白（足の親指）", "end": "大包（胸の側面）", "points": ["隠白", "太白", "三陰交", "陰陵泉", "血海", "大包"], "pair": "足陽明胃経", "next": "手少陰心経", "crude": ["茵蔯蒿", "茴香", "延胡索", "黄耆", "艾葉", "葛根", "乾姜", "甘草", "枳実", "桂皮", "膠飴", "粳米", "厚朴", "呉茱萸", "山査子", "山薬", "縮砂", "芍薬", "生姜", "升麻", "蒼朮", "蘇木", "大黄", "大棗", "陳皮", "天南星", "当帰", "人参", "忍冬", "麦芽", "半夏", "白朮", "茯苓", "防風", "麻子仁", "木香", "薏苡仁", "竜眼肉", "良姜", "蓮肉", "山椒", "蘇葉", "丁子", "附子末", "酸棗仁", "烏薬", "橘皮", "加工ブシ", "枳殻", "神麹"]}, {"n": 5, "name": "手少陰心経", "reading": "てのしょういんしんけい", "organ": "心", "yinyang": "陰", "handfoot": "手", "zangfu": "臓（心）", "direction": "胸 → 手", "start": "極泉（脇の下）", "end": "少衝（小指）", "points": ["極泉", "少海", "神門", "少府", "少衝"], "pair": "手太陽小腸経", "next": "手太陽小腸経", "crude": ["延胡索", "黄連", "遠志", "乾姜", "甘草", "桂皮", "紅花", "五味子", "細辛", "紫根", "小麦", "蘇木", "茶葉", "当帰", "桃仁", "人参", "忍冬", "貝母", "麦門冬", "百合", "茯苓", "牡丹皮", "木通", "竜眼肉", "竜骨", "連翹", "蓮肉", "地黄", "附子末", "山梔子", "酸棗仁", "益母草", "加工ブシ", "桂枝"]}, {"n": 6, "name": "手太陽小腸経", "reading": "てのたいようしょうちょうけい", "organ": "小腸", "yinyang": "陽", "handfoot": "手", "zangfu": "腑（小腸）", "direction": "手 → 頭", "start": "少沢（小指）", "end": "聴宮（耳の前）", "points": ["少沢", "後渓", "腕骨", "小海", "肩貞", "聴宮"], "pair": "手少陰心経", "next": "足太陽膀胱経", "crude": ["木通"]}, {"n": 7, "name": "足太陽膀胱経", "reading": "あしのたいようぼうこうけい", "organ": "膀胱", "yinyang": "陽", "handfoot": "足", "zangfu": "腑（膀胱）", "direction": "頭 → 足", "start": "睛明（目頭）", "end": "至陰（足の小指）", "points": ["睛明", "天柱", "肺兪", "心兪", "肝兪", "脾兪", "腎兪", "委中", "崑崙", "至陰"], "pair": "足少陰腎経", "next": "足少陰腎経", "crude": ["威霊仙", "黄柏", "滑石", "羌活", "沢瀉", "猪苓", "防已", "防風", "麻黄", "木通", "独活", "和羌活", "烏薬", "益母草", "桂枝"]}, {"n": 8, "name": "足少陰腎経", "reading": "あしのしょういんじんけい", "organ": "腎", "yinyang": "陰", "handfoot": "足", "zangfu": "臓（腎）", "direction": "足 → 胸", "start": "湧泉（足の裏）", "end": "兪府（胸）", "points": ["湧泉", "太渓", "復溜", "陰谷", "兪府"], "pair": "足太陽膀胱経", "next": "手厥陰心包経", "crude": ["阿膠", "茴香", "黄柏", "遠志", "艾葉", "何首烏", "乾姜", "羌活", "苦参", "桂皮", "牛膝", "五味子", "細辛", "山茱萸", "山薬", "車前子", "沢瀉", "知母", "猪苓", "天門冬", "杜仲", "茯苓", "牡丹皮", "牡蠣", "竜骨", "蓮肉", "胡麻", "山椒", "地骨皮", "丁子", "独活", "和羌活", "地黄", "附子末", "烏薬", "加工ブシ", "熟地黄"]}, {"n": 9, "name": "手厥陰心包経", "reading": "てのけついんしんぽうけい", "organ": "心包", "yinyang": "陰", "handfoot": "手", "zangfu": "臓（心包）", "direction": "胸 → 手", "start": "天池（胸の側面）", "end": "中衝（中指）", "points": ["天池", "曲沢", "内関", "大陵", "労宮", "中衝"], "pair": "手少陽三焦経", "next": "手少陽三焦経", "crude": ["川芎", "大黄", "釣藤鈎"]}, {"n": 10, "name": "手少陽三焦経", "reading": "てのしょうようさんしょうけい", "organ": "三焦", "yinyang": "陽", "handfoot": "手", "zangfu": "腑（三焦）", "direction": "手 → 頭", "start": "関衝（薬指）", "end": "絲竹空（目尻）", "points": ["関衝", "中渚", "外関", "支溝", "翳風", "絲竹空"], "pair": "手厥陰心包経", "next": "足少陽胆経", "crude": ["山梔子"]}, {"n": 11, "name": "足少陽胆経", "reading": "あしのしょうようたんけい", "organ": "胆", "yinyang": "陽", "handfoot": "足", "zangfu": "腑（胆）", "direction": "頭 → 足", "start": "瞳子髎（目尻）", "end": "足竅陰（足の第4趾）", "points": ["瞳子髎", "風池", "肩井", "環跳", "陽陵泉", "懸鐘", "足臨泣", "足竅陰"], "pair": "足厥陰肝経", "next": "足厥陰肝経", "crude": ["茵蔯蒿", "黄芩", "柴胡", "川芎", "竹筎", "連翹", "竜胆", "酸棗仁"]}, {"n": 12, "name": "足厥陰肝経", "reading": "あしのけついんかんけい", "organ": "肝", "yinyang": "陰", "handfoot": "足", "zangfu": "臓（肝）", "direction": "足 → 胸", "start": "大敦（足の親指）", "end": "期門（胸）", "points": ["大敦", "太衝", "中封", "曲泉", "章門", "期門"], "pair": "足少陽胆経", "next": "手太陰肺経", "crude": ["阿膠", "茵蔯蒿", "茴香", "延胡索", "黄連", "遠志", "艾葉", "何首烏", "菊花", "苦参", "荊芥", "紅花", "香附子", "呉茱萸", "牛膝", "柴胡", "山査子", "山茱萸", "紫根", "芍薬", "車前子", "川芎", "蝉退", "蘇木", "大黄", "釣藤鈎", "天南星", "天麻", "当帰", "桃仁", "杜仲", "薄荷", "麦芽", "防風", "牡丹皮", "牡蠣", "竜骨", "胡麻", "地骨皮", "竜胆", "地黄", "山梔子", "酸棗仁", "蒺藜子", "益母草", "熟地黄"]}];
+const flow=document.getElementById('flow'),grid=document.getElementById('grid');
+const dlg=document.getElementById('d'),dinfo=document.getElementById('dinfo');
+let cur=0;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+ITEMS.forEach((it,i)=>{
+ if(i)flow.appendChild(el('span','arr','→'));
+ const a=el('a',null,(i+1)+'. '+it.name);
+ a.href='#'+encodeURIComponent(it.organ);
+ a.addEventListener('click',ev=>{ev.preventDefault();openDlg(i);});
+ flow.appendChild(a);
+});
+flow.appendChild(el('span','arr','→'));
+const back=el('a',null,'1. 手太陰肺経へ戻る');
+back.href='#'+encodeURIComponent('肺');
+back.addEventListener('click',ev=>{ev.preventDefault();openDlg(0);});
+flow.appendChild(back);
+ITEMS.forEach((it,i)=>{
+ const c=el('article','card');
+ c.appendChild(el('span','num',String(it.n)));
+ c.appendChild(el('h2',null,it.name));
+ c.appendChild(el('p','reading',it.reading));
+ c.appendChild(el('p','meta',it.handfoot+'の'+it.yinyang+'経／'+it.zangfu+'／流注：'+it.direction));
+ c.appendChild(el('p','meta','帰経の生薬 '+it.crude.length+'種'));
+ c.appendChild(el('p','next','→ 次は '+it.next));
+ c.addEventListener('click',()=>openDlg(i));
+ grid.appendChild(c);
+});
+function openDlg(i){
+ cur=i;const it=ITEMS[i];dinfo.textContent='';
+ const h2=el('h2',null,it.n+'. '+it.name);dinfo.appendChild(h2);
+ dinfo.appendChild(el('p','reading',it.reading));
+ const t=el('table','spec');
+ [['分類',it.handfoot+'の'+it.yinyang+'経（'+it.zangfu+'）'],
+  ['流注の方向',it.direction],
+  ['始まり',it.start],['終わり',it.end],
+  ['表裏の経絡',it.pair],
+  ['次につながる経絡',it.next]].forEach(([k,v])=>{
+  const tr=el('tr');tr.appendChild(el('th',null,k));tr.appendChild(el('td',null,v));t.appendChild(tr);
+ });
+ dinfo.appendChild(t);
+ dinfo.appendChild(el('h3',null,'主な経穴（代表例）'));
+ const pc=el('div','chips');
+ it.points.forEach(p=>pc.appendChild(el('span','chip',p)));
+ dinfo.appendChild(pc);
+ dinfo.appendChild(el('h3',null,'帰経が「'+it.organ+'」の生薬（'+it.crude.length+'種）'));
+ if(it.crude.length){
+  const cc=el('div','chips');
+  it.crude.forEach(name=>{
+   const a=el('a','chip',name);
+   a.href='shoyaku.html#'+encodeURIComponent(name);
+   a.title='生薬カードで開く';cc.appendChild(a);
+  });
+  dinfo.appendChild(cc);
+ }else{
+  dinfo.appendChild(el('p',null,'該当する生薬は登録されていません。'));
+ }
+ history.replaceState(null,'',location.pathname+'#'+encodeURIComponent(it.organ));
+ if(!dlg.open)dlg.showModal();
+}
+document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+document.getElementById('dprev').addEventListener('click',()=>openDlg((cur+11)%12));
+document.getElementById('dnext').addEventListener('click',()=>openDlg((cur+1)%12));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+function fromHash(){
+ let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+ if(!h)return;
+ const i=ITEMS.findIndex(it=>it.organ===h||it.name===h);
+ if(i>=0)openDlg(i);
+}
+window.addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body></html>

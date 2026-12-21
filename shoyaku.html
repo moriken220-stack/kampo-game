@@ -61,7 +61,9 @@ table.cmp td.na{color:#b3a284;text-align:center}
 .seimiline{font-size:12px;color:#8a7355}
 </style></head><body>
 <h1>生薬カード129種</h1>
-<nav style="text-align:center;margin:10px 0 4px" aria-label="ライブラリ"><a href="shoyaku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#9a6b2f;color:#fff;border-color:#9a6b2f">生薬</a><a href="kampo.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">漢方</a><a href="yakuzen.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">薬膳</a><a href="evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">エビデンス</a></nav>
+<nav style="text-align:center;margin:10px 0 4px" aria-label="ライブラリ"><a href="shoyaku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#9a6b2f;color:#fff;border-color:#9a6b2f">生薬</a><a href="kampo.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">漢方</a><a href="yakuzen.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">薬膳</a><a href="evidence.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">エビデンス</a><a href="keiraku.html" style="display:inline-block;padding:7px 18px;margin:2px;border:1px solid #d8c9a8;border-radius:20px;text-decoration:none;font-size:14px;background:#fffdf6;color:#4a3520">経絡</a></nav>
+
+
 <p class="sub">医療用漢方全148処方（ツムラ129＋他社19）の原料生薬129種<br>
 原形／刻みを切り替えて表示・タップで拡大・ダウンロードできます</p>
 <div class="toolbar">
@@ -196,7 +198,20 @@ CRUDE.forEach(c=>{
  fig.appendChild(cap);
  if(sm&&(sm.seimi||sm.kikei)){
   const sl=document.createElement('div');sl.className='seimiline';
-  sl.textContent=[sm.seimi,sm.kikei?('帰経：'+sm.kikei):''].filter(Boolean).join('／');
+  if(sm.seimi)sl.appendChild(document.createTextNode(sm.seimi));
+  const orgs=sm.organs&&sm.organs.length?sm.organs:(sm.kikei?sm.kikei.split('・'):[]);
+  if(orgs.length){
+   if(sm.seimi)sl.appendChild(document.createTextNode('／'));
+   sl.appendChild(document.createTextNode('帰経：'));
+   orgs.forEach((o,i)=>{
+    if(i)sl.appendChild(document.createTextNode('・'));
+    const a=document.createElement('a');a.textContent=o;
+    a.href='keiraku.html#'+encodeURIComponent(o);a.title=o+'の経絡を見る';
+    a.style.color='#9a6b2f';
+    a.addEventListener('click',ev=>ev.stopPropagation());
+    sl.appendChild(a);
+   });
+  }
   fig.appendChild(sl);
  }
  const part=document.createElement('div');part.className='part';part.textContent=c.p;fig.appendChild(part);
@@ -266,9 +281,24 @@ function openDlg(c){
  if(sm2&&(sm2.seimi||sm2.kikei||sm2.grade)){
   const h3=document.createElement('h3');h3.textContent='性味・帰経';di.appendChild(h3);
   const pp=document.createElement('p');
-  pp.textContent=[sm2.seimi?('性味：'+sm2.seimi):'',
-   sm2.kikei?('帰経：'+sm2.kikei):'',
-   sm2.grade?('神農本草経：'+sm2.grade):''].filter(Boolean).join('／');
+  const parts=[];
+  if(sm2.seimi)parts.push('性味：'+sm2.seimi);
+  pp.textContent=parts.join('／');
+  const orgs2=sm2.organs&&sm2.organs.length?sm2.organs:(sm2.kikei?sm2.kikei.split('・'):[]);
+  if(orgs2.length){
+   if(pp.textContent)pp.appendChild(document.createTextNode('／'));
+   pp.appendChild(document.createTextNode('帰経：'));
+   orgs2.forEach((o,i)=>{
+    if(i)pp.appendChild(document.createTextNode('・'));
+    const a=document.createElement('a');a.textContent=o;
+    a.href='keiraku.html#'+encodeURIComponent(o);a.title=o+'の経絡を見る';
+    a.style.color='#9a6b2f';pp.appendChild(a);
+   });
+  }
+  if(sm2.grade){
+   if(pp.textContent)pp.appendChild(document.createTextNode('／'));
+   pp.appendChild(document.createTextNode('神農本草経：'+sm2.grade));
+  }
   di.appendChild(pp);
   if(sm2.src_url){
    const src2=document.createElement('p');src2.className='basis';
